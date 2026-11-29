@@ -1260,7 +1260,7 @@ function App() {
       <${Interlude} i=${11} p=${[10.3, 11.6]}/>
       <${Interlude} i=${12} p=${[11.6, 12]}/>
     </main>
-    <footer><div className="inner"><span className="foot-mark"><${Logo}/><span>© Bhanu Prakash · Exploring the universe. Making science accessible. Building technology that inspires.</span></span><span>Hyderabad · Draft site: amber dashed tags are placeholders to confirm.</span></div></footer>
+    <footer><div className="inner"><span className="foot-mark"><${Logo}/><span>© 2026 Bhanu Prakash · <a href="legal/">Legal & privacy</a> · Exploring the universe. Making science accessible. Building technology that inspires.</span></span><span>Hyderabad · Draft site: amber dashed tags are placeholders to confirm.</span></div></footer>
     <${HudBar} view=${view} refs=${refs} api=${api}/>
     <${Toast} msg=${toast} onDone=${() => setToast("")}/>`;
 }
