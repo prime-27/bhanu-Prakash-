@@ -692,3 +692,4 @@ footer{border-top:0}
 .slit.stack{cursor:default;background:#000}
 .astro-sub{margin-top:56px}
 .gallery div.img{display:flex;align-items:center;justify-content:center}
+footer .inner a{color:inherit;text-decoration:underline;text-underline-offset:3px}

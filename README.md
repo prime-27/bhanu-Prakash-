@@ -12,6 +12,7 @@ Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey:
 | `js/app.js` | The React interface: navigation, sections, Cassiopeia expertise map, star-life process, vibrating strings, projects, gallery, astrophotography stacking demo and contact form |
 | `astrarium/` | The Astrarium page: what the universe sandbox is, screenshots, a click-to-start live preview, and the PDF documentation |
 | `astrarium/app/` | The Astrarium app itself, at stargazinghyderabad.com/astrarium/app/: a copy of the built app (`npm run build` → `dist/`) from the Universe-sandbox repository. To update it, build there and replace this folder's contents with `dist/` |
+| `legal/` | Copyright, terms of use, privacy and credits, for the site and for Astrarium (linked from every footer) |
 | `assets/` | Site files, such as the favicon |
 | `brand/` | The brand kit: brand book, the thirteen-stop journey, design tokens, logos and patterns |
 
