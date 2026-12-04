@@ -381,6 +381,10 @@ SOFTWARE.
   Junkes et al. 1993 (Centaurus A).
 - Black holes and pulsars: positions from SIMBAD; masses and distances from the discovery papers,
   verified against their arXiv abstracts by `node scripts/build-compact-objects.mjs`.
+- Gaia DR4 black holes: ESA **Gaia DR4**, table `gaiadr4.bh_two_body_orbit` (the named, unrefuted
+  ones), from the Gaia archive TAP service (rebuild with `node scripts/build-gaia-black-holes.mjs`).
+  © ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. The star types come from the table's notes and its
+  dereddened colours and magnitudes.
 - Pulsars: the ATNF Pulsar Catalogue v2.6.1 (Manchester, Hobbs, Teoh & Hobbs 2005, AJ 129, 1993;
   https://www.atnf.csiro.au/research/pulsar/psrcat/), rebuilt with
   `node scripts/build-pulsars.mjs`. The PSR B1257+12 planets' orbits come from its timing
@@ -595,6 +599,12 @@ SOFTWARE.
   (ssd.jpl.nasa.gov/horizons). The 4,000 small bodies come from the JPL Small-Body Database
   Query API. Rebuild them with `node scripts/build-solar-system.mjs` and
   `node scripts/build-small-bodies.mjs`.
+- All the other known moons (`public/data/moons.json`): orbits from NASA/JPL Horizons, fitted
+  the same way as the large moons. Measured sizes and masses come from the JPL Planetary Satellite
+  Physical Parameters table (ssd.jpl.nasa.gov/sats/phys_par). The other sizes, the orbital groups
+  and the discovery years come from Wikipedia's "Moons of Jupiter/Saturn/Uranus/Neptune" tables
+  (CC BY-SA 4.0), which compile the discovery papers and MPC circulars; most of those sizes are
+  estimated from brightness. Rebuild with `node scripts/build-moons.mjs`.
 - Horizons has no mass or size for Eris, Haumea or Makemake, so those values come from
   published papers, cited in the build script. The Makemake mass is an estimate. Masses of
   comets and the smallest moons are estimated from their size and an assumed density, and
