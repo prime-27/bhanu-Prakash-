@@ -50,10 +50,10 @@
         </div>
         <p class="note">Free · runs in your browser and on phones · Windows app coming soon · no account needed</p>
         <div class="stats">
-          <div class="stat"><b>~58,000</b><span>real objects you can search and fly to</span></div>
+          <div class="stat"><b>~58,500</b><span>real objects you can search and fly to</span></div>
           <div class="stat"><b>4</b><span>connected views, from the cosmic web to the night sky</span></div>
-          <div class="stat"><b>33</b><span>real datasets from NASA, ESA and observatories</span></div>
-          <div class="stat"><b>442</b><span>automated tests checking it against real values</span></div>
+          <div class="stat"><b>50+</b><span>real datasets from NASA, ESA, Webb and observatories</span></div>
+          <div class="stat"><b>555</b><span>automated tests checking it against real values</span></div>
         </div>
       </div>
     </section>
@@ -64,10 +64,10 @@
         <h2>Explore the real universe, then play with it</h2>
         <p class="sub">Planetarium programs show the sky accurately but don't let you change it. Space sandboxes let you smash planets together but are loose about what's real. Astrarium does both. Planets, stars, nebulae, pulsars, black holes and galaxies sit where astronomers have measured them, and a physics simulation lets you push them, break them and rewind.</p>
         <div class="grid g2" style="margin-top:28px">
-          <figure><img src="img/universe.jpg" alt="Thousands of real galaxies tracing the cosmic web" loading="lazy"><figcaption><b>Universe</b>869 nearby galaxies at their measured distances, 38,000 more tracing the cosmic web, quasars, galaxy clusters and the cosmic microwave background.</figcaption></figure>
-          <figure><img src="img/galaxy.jpg" alt="A spiral galaxy modelled on the Milky Way" loading="lazy"><figcaption><b>Galaxy Map</b>The Milky Way built on its real structure, with 61,673 real stars around the Sun, 7,193 star clusters, 5,676 nebulae and 3,632 pulsars.</figcaption></figure>
+          <figure><img src="img/universe.jpg" alt="Thousands of real galaxies tracing the cosmic web" loading="lazy"><figcaption><b>Universe</b>881 nearby galaxies at their measured distances, 38,000 more tracing the cosmic web, 19,000 galaxies from Webb's deep fields, quasars, galaxy clusters and the cosmic microwave background.</figcaption></figure>
+          <figure><img src="img/galaxy.jpg" alt="A spiral galaxy modelled on the Milky Way" loading="lazy"><figcaption><b>Galaxy Map</b>The Milky Way built on its real structure, with 61,000 real stars around the Sun from Gaia DR4, 7,193 star clusters, 2,544 nebulae at their true sizes and 3,632 pulsars.</figcaption></figure>
           <figure><img src="img/solar.jpg" alt="The Solar System with planet orbits" loading="lazy"><figcaption><b>Sandbox</b>A live gravity simulation: the real Solar System on any date from 3000 BC to 3000 AD, exoplanet systems, black holes, colliding galaxies, or anything you build.</figcaption></figure>
-          <figure><img src="img/sky.jpg" alt="The Milky Way above the horizon" loading="lazy"><figcaption><b>Sky</b>A planetarium: the real sky from Hyderabad or anywhere on Earth, at any date, with the Moon's phase, the planets and solar eclipses.</figcaption></figure>
+          <figure><img src="img/sky.jpg" alt="The Milky Way above the horizon" loading="lazy"><figcaption><b>Sky</b>A planetarium: the real sky from Hyderabad or anywhere on Earth, at any date, with the Moon's phase, the planets and solar eclipses, and in eleven kinds of light from radio to gamma rays.</figcaption></figure>
         </div>
       </section>
 
@@ -101,7 +101,10 @@
           <li><strong>Land on Mars</strong> and watch a butterscotch sunset; stand on the Moon under a black sky.</li>
           <li><strong>Hear a pulsar</strong> spin, and the chirp of two black holes merging.</li>
           <li>Set off <strong>supernovae</strong> and see how a star's mass and metals decide its fate.</li>
-          <li>Visit any of <strong>4,847 exoplanet systems</strong>, such as TRAPPIST-1.</li>
+          <li>Visit any of <strong>4,847 exoplanet systems</strong>, such as TRAPPIST-1, and see what Webb found in their atmospheres.</li>
+          <li><strong>See the universe in other light</strong>: switch the sky, the Milky Way and the cosmic web to radio, infrared, X-rays or gamma rays, using real all-sky surveys.</li>
+          <li>Fly into the <strong>Pillars of Creation</strong> in Webb's photograph, and out to the <strong>most distant galaxy known</strong> and Webb's "little red dots".</li>
+          <li>Find the <strong>dormant black holes</strong> Gaia discovered by the wobble of their companion stars.</li>
           <li><strong>Travel to Alpha Centauri at 99% of light speed</strong> and watch the sky turn blue ahead.</li>
           <li>Stand in the path of a <strong>total solar eclipse</strong> from 2024 to 2035.</li>
           <li>Take <strong>lessons</strong> with live graphs, play <strong>challenges</strong>, and write code in the <strong>console</strong>.</li>
@@ -134,13 +137,13 @@
       </section>
 
       <section id="made">
-        <p class="eyebrow">How it was made</p>
-        <h2>Built in three weeks, one feature at a time</h2>
-        <p class="sub">I designed and directed Astrarium in November 2026, and built it with Claude Code, Anthropic's AI coding agent. For each feature I set the goal; the agent researched the real catalogues and physics, wrote and tested the code, checked it in a browser, and opened a pull request that I reviewed. Over 26 days that came to 192 commits, about 42,000 lines of TypeScript and 33 real datasets, each rebuilt by its own script.</p>
+        <p class="eyebrow">Under the hood</p>
+        <h2>Real physics, real catalogues</h2>
+        <p class="sub">Every dataset is rebuilt from its original source by its own script, and every number on screen can be traced back to a catalogue or a paper.</p>
         <div class="facts">
           <div><b>Technology</b>TypeScript, Three.js (WebGL&nbsp;2), WebGPU, Web Workers, Vite, Node, Electron</div>
           <div><b>Physics</b>N-body gravity with Barnes–Hut, collisions, tides, relativity, stellar evolution, supernovae, close binaries</div>
-          <div><b>Data</b>NASA/JPL Horizons, ESA Gaia DR3, NASA Exoplanet Archive, VizieR catalogues, LIGO/Virgo/KAGRA, WMAP</div>
+          <div><b>Data</b>NASA/JPL Horizons, ESA Gaia DR4, JWST, NASA Exoplanet Archive, VizieR catalogues, LIGO/Virgo/KAGRA, WMAP, Fermi, ROSAT</div>
           <div><b>Platforms</b>Any modern browser, phones and tablets; a Windows app that works offline is coming soon</div>
         </div>
       </section>
