@@ -11,7 +11,7 @@ Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey:
 | `js/universe.js` | The WebGL particle universe: thirteen formations and the scroll-driven journey |
 | `js/app.js` | The React interface: navigation, sections, Cassiopeia expertise map, star-life process, vibrating strings, projects, gallery, astrophotography stacking demo and contact form |
 | `astrarium/` | The Astrarium page: what the universe sandbox is, screenshots, a click-to-start live preview, and the PDF documentation |
-| `astrarium/app/` | The Astrarium app itself, at stargazinghyderabad.com/astrarium/app/: a copy of the built app (`npm run build` → `dist/`) from the Universe-sandbox repository. To update it, build there and replace this folder's contents with `dist/` |
+| `astrarium/app/` | The Astrarium app itself, at bhanuastro.in/astrarium/app/: a copy of the built app (`npm run build` → `dist/`) from the Universe-sandbox repository. To update it, build there and replace this folder's contents with `dist/` |
 | `legal/` | Copyright, terms of use, privacy and credits, for the site and for Astrarium (linked from every footer) |
 | `assets/` | Site files, such as the favicon |
 | `brand/` | The brand kit: brand book, the thirteen-stop journey, design tokens, logos and patterns |
@@ -60,7 +60,7 @@ Then open http://localhost:8000.
 
 - **GitHub Pages:** the live site is published from the `website` branch (Settings → Pages → "Deploy from a branch", root folder). Push changes to `website` to publish them; keep `main` matching it.
 - **Netlify or Vercel:** import the repository with no build command and the root folder as the output.
-- **Custom domain:** the site lives at https://stargazinghyderabad.com (registered at Hostinger). The `CNAME` file tells GitHub Pages the address. The DNS records at Hostinger are:
+- **Custom domain:** the site lives at https://bhanuastro.in (previously stargazinghyderabad.com; registrar DNS records below). The `CNAME` file tells GitHub Pages the address. The DNS records at Hostinger are:
 
   | Type | Name | Points to |
   | --- | --- | --- |
@@ -70,7 +70,7 @@ Then open http://localhost:8000.
   | A | @ | 185.199.111.153 |
   | CNAME | www | prime-27.github.io |
 
-  If the domain ever changes, update `CNAME` and every `https://stargazinghyderabad.com` address (in `index.html`, `sitemap.xml`, `robots.txt`, the notes and `js/app.js`).
+  If the domain ever changes, update `CNAME` and every `https://bhanuastro.in` address (in `index.html`, `sitemap.xml`, `robots.txt`, the notes and `js/app.js`).
 
 ## Before launch
 
