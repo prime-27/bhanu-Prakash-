@@ -1,0 +1,66 @@
+{
+  "_admin": "Club wall for beyondthesky.in/observation-log. Add member observations to the observations array, then commit and push. Fields: name, date, place, object, equipment, notes, photo (optional path or URL). The six entries with example: true are samples from the club; delete them once real entries arrive.",
+  "updated": "2026-10-10",
+  "observations": [
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-10-04T19:40",
+      "place": "Hyderabad",
+      "object": "Saturn",
+      "equipment": "Telescope, 114 mm",
+      "notes": "Rings looked thin this year because we see them nearly edge on. Titan was a small dot to the right. Everyone in the queue gasped.",
+      "photo": ""
+    },
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-09-28T20:15",
+      "place": "Hyderabad",
+      "object": "Moon",
+      "equipment": "Binoculars, 50 mm, 10x50",
+      "notes": "Two days after first quarter. Craters along the terminator stood out sharply, and Copernicus had long shadows.",
+      "photo": "/moon_color.jpg"
+    },
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-09-20T22:30",
+      "place": "Vikarabad",
+      "object": "Milky Way",
+      "equipment": "Naked eye",
+      "notes": "From a dark field the band ran from Sagittarius up through Cygnus. The dark rift was easy to see once our eyes adjusted for 20 minutes.",
+      "photo": ""
+    },
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-09-12T23:50",
+      "place": "Hyderabad",
+      "object": "Jupiter",
+      "equipment": "Telescope, 200 mm, Dobsonian",
+      "notes": "Both cloud belts clear and all four Galilean moons lined up on one side. Io was close to the planet and slipped behind it before midnight.",
+      "photo": ""
+    },
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-08-30T21:05",
+      "place": "Ananthagiri Hills",
+      "object": "Lagoon Nebula (M8)",
+      "equipment": "Binoculars, 50 mm",
+      "notes": "A soft glowing patch with a small cluster inside, just above the spout of the Sagittarius teapot.",
+      "photo": ""
+    },
+    {
+      "example": true,
+      "name": "Club example",
+      "date": "2026-08-12T23:30",
+      "place": "Srisailam road",
+      "object": "Perseid meteor shower",
+      "equipment": "Naked eye",
+      "notes": "We counted 34 meteors in an hour after the Moon set, including one bright fireball that left a trail for two seconds.",
+      "photo": ""
+    }
+  ]
+}
