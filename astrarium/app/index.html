@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-    <script type="module" crossorigin src="./assets/index-C_IX09Vi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-eM9ChLu1.css">
+    <script type="module" crossorigin src="./assets/index-CRaUHLzG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-P3_7Yxt7.css">
   </head>
   <body>
     <div id="app">
@@ -199,6 +199,13 @@
         <div class="aim-card"><b id="sky-aim-name"></b><span id="sky-aim-info"></span></div>
       </div>
       <p id="nebula-credit" class="nebula-credit hidden" data-view="galaxy"></p>
+      <div id="webb-card" class="webb-card hidden" aria-live="polite">
+        <div id="webb-card-title" class="webb-card-title"></div>
+        <div id="webb-card-subtitle" class="webb-card-subtitle"></div>
+        <div id="webb-card-meta" class="webb-card-meta"></div>
+        <div id="webb-card-fact" class="webb-card-fact"></div>
+      </div>
+      <button id="webb-flight-stop" class="webb-flight-stop hidden" title="Stop the flight (Esc)">⏹ Stop flight</button>
       <button id="btn-sky-point" class="sky-point hidden" data-view="sky" title="The sky follows your phone: hold it up and see what is there">📱 Point at the sky</button>
 
       <aside id="cosmos-galaxy-panel" class="panel right hidden" data-view="cosmos">
@@ -248,6 +255,12 @@
             <button id="btn-galaxy-go">Generate</button>
             <button id="btn-galaxy-random">Random galaxy</button>
           </div>
+          <h4>Webb flight</h4>
+          <p class="muted small">One unbroken flight through five nebulae the James Webb Space Telescope photographed: the Crab Nebula, Cassiopeia A, Lynds 483, the Red Spider Nebula and the Exposed Cranium. Each is Webb's real picture at its real place in the Milky Way. Its depth is a model, because a picture can't show depth; Cassiopeia A is drawn as the hollow shell its gas is measured to be. Esc stops it.</p>
+          <div class="row buttons">
+            <button id="btn-webb-flight" title="Fly through Webb's five nebulae in one shot, with a name card at each">🔭 Webb flight</button>
+            <button id="btn-webb-flight-record" title="Fly it and save the flight as a video, name cards included">⏺ Record it</button>
+          </div>
         </section>
         <section data-pane="layers" data-icon="🧩" data-title="Layers">
           <h3>Layers</h3>
@@ -264,6 +277,7 @@
           <label class="check" title="Every star brighter than magnitude 8 with a good Gaia DR4 parallax (about 61,000), at its measured distance and in its real colour"><input id="opt-gaia-stars" type="checkbox" checked /> Real stars (Gaia)</label>
           <label class="check" title="2,200 classical Cepheids at their period–luminosity distances (Skowron et al. 2019; yellow). Zoom in to watch one pulse"><input id="opt-real-cepheids" type="checkbox" checked /> Real Cepheids</label>
           <label class="check" title="Every Wolf–Rayet star with a distance in van der Hucht's catalogue (218): massive stripped stars about to explode, in white-blue"><input id="opt-real-wr" type="checkbox" checked /> Real Wolf–Rayet stars</label>
+          <label class="check" title="Gaia DR4's 9,400 exoplanet candidates, found from the wobble of their stars, transits and radial velocities: planets green, brown dwarfs amber, heavier or unmeasured companions grey. Gaia's confirmed planets are named. Click one to see what Gaia measured, and Enter to visit it"><input id="opt-real-candidates" type="checkbox" checked /> Planet candidates (Gaia DR4)</label>
           <label class="check" title="Stars fast enough to leave the Galaxy (Brown et al. 2012), arrows showing their speed outwards, and S5-HVS1 traced back to the central black hole (Koposov et al. 2020)"><input id="opt-real-hvs" type="checkbox" checked /> Hypervelocity stars</label>
           <h4>Gas, dust and star clusters</h4>
           <label class="check" title="HII regions (pink) and planetary nebulae (teal) with measured distances, from professional catalogues"><input id="opt-real-nebulae" type="checkbox" checked /> Real nebulae</label>
