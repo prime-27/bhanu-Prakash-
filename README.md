@@ -10,8 +10,8 @@ Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey:
 | `css/styles.css` | All styles, built on the brand kit's tokens |
 | `js/universe.js` | The WebGL particle universe: thirteen formations and the scroll-driven journey |
 | `js/app.js` | The React interface: navigation, sections, Cassiopeia expertise map, star-life process, vibrating strings, projects, gallery, astrophotography stacking demo and contact form |
-| `astrarium/` | The Astrarium page: what the universe sandbox is, screenshots, a click-to-start live preview, and the PDF documentation |
-| `astrarium/app/` | The Astrarium app itself, at bhanuastro.in/astrarium/app/: a copy of the built app (`npm run build` → `dist/`) from the Universe-sandbox repository. To update it, build there and replace this folder's contents with `dist/` |
+| `astrarium/` | The Astrarium page: what the universe sandbox is, screenshots, and a click-to-start live preview |
+| `astrarium/app/` | The Astrarium app itself, at bhanuastro.in/astrarium/app/: a copy of the built app. To update it, replace this folder's contents with a new build |
 | `labs/` | The Labs, at bhanuastro.in/labs/: the Deep Space, Physics and MSc pages of beyondthesky.in, built from the same source in this site's brand kit. It is a built copy: to update it, run `npx vite build --config labs/vite.labs.config.js` in `horizons-export/apps/web` of the beyondthesky_new repository and replace this folder's contents with `labs/dist/` (see `labs/README.md` there) |
 | `quiz/` | The Space Quiz, at bhanuastro.in/quiz/: 240+ questions in six levels (Easy to PhD), plain JavaScript in this site's palette. `questions.js` is copied from beyondthesky.in (`horizons-export/apps/web/src/data/quizQuestions.js` in beyondthesky_new); copy it over again to update. Best scores stay on the visitor's device |
 | `legal/` | Copyright, terms of use, privacy and credits, for the site and for Astrarium (linked from every footer) |
