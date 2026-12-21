@@ -486,6 +486,11 @@ SOFTWARE.
   - Lobster Nebula: NASA, ESA and Jesús Maíz Apellániz (Instituto de Astrofísica de Andalucía, Spain). Acknowledgement: Davide De Martin (ESA/Hubble).
   - Horsehead Nebula (B33): ESO.
   - M78: ESO/Igor Chekalin.
+  - NGC 3603: ESO/G. Beccari.
+  - Elephant's Trunk Nebula: KPNO/NOIRLab/NSF/AURA/Adam Block.
+  - NGC 1999: ESA/Hubble & NASA, ESO, K. Noll.
+  - NGC 2023: KPNO/NOIRLab/NSF/AURA/Adam Block.
+  - Iris Nebula: T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA.
 - Webb's nebula views for the Webb flight (CC BY 4.0, ESA/Webb, esawebb.org), reprojected with the
   coordinates the archive gives (rebuild with `node scripts/build-webb-views.mjs`). Credits:
   - Crab Nebula: NASA, ESA, CSA, STScI, T. Temim (Princeton University).
