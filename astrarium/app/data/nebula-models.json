@@ -1,0 +1,15 @@
+{
+ "source": "NASA Chandra X-ray Center 3D models (chandra.harvard.edu/resources/illustrations/3d_files.html), sampled and matched to the photographs by scripts/build-nebula-models.mjs",
+ "models": [
+  {
+   "name": "Cassiopeia A",
+   "file": "nebula-models/cassiopeia-a.bin",
+   "points": 40000,
+   "l": 111.734,
+   "b": -2.145,
+   "unitDeg": 0.00000661011,
+   "credit": "3D shape: NASA/CXC/SAO; T. DeLaney et al. (MIT), from Chandra, Spitzer and ground-based Doppler measurements",
+   "match": 0.583
+  }
+ ]
+}

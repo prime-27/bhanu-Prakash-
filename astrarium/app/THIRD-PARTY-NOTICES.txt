@@ -527,6 +527,11 @@ SOFTWARE.
   - Lynds 483: NASA, ESA, CSA, STScI.
   - Red Spider Nebula (NGC 6537): ESA/Webb, NASA & CSA, J. H. Kastner (Rochester Institute of Technology).
   - Exposed Cranium (PMR 1): NASA, ESA, CSA, STScI, Image Processing: Joseph DePasquale (STScI).
+- Cassiopeia A's measured 3D shape (`public/data/nebula-models/`, rebuild with
+  `node scripts/build-nebula-models.mjs`): the 3D model of NASA/CXC/SAO, MIT and T. DeLaney et al.
+  (DeLaney et al. 2010, ApJ 725, 2038), from Chandra X-ray Observatory, Spitzer Space Telescope,
+  Kitt Peak 4-metre and MDM 2.4-metre data, published at chandra.harvard.edu/resources/illustrations/3d_files.html.
+  Chandra/SAO claims no copyright on it; used under NASA's media guidelines, with this acknowledgement.
 - Stars within 100 pc: ESA Gaia DR4 via the Gaia archive (rebuild with `node scripts/build-stars-100pc.mjs`),
   with names and the brightest stars from HYG v4.1.
 - Real stars on the Galaxy Map: every star brighter than G = 8 with a parallax good to 20% (61,033
