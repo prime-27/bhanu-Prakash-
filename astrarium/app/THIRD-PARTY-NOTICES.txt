@@ -491,6 +491,35 @@ SOFTWARE.
   - NGC 1999: ESA/Hubble & NASA, ESO, K. Noll.
   - NGC 2023: KPNO/NOIRLab/NSF/AURA/Adam Block.
   - Iris Nebula: T.A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA.
+- Galaxy observatory photographs (CC BY 4.0), from the image archives of ESO (eso.org), ESA/Hubble
+  (esahubble.org) and NSF NOIRLab (noirlab.edu), reprojected with the coordinates the archives give
+  and checked against the Digitized Sky Survey (DSS2 colour, via the CDS hips2fits service), which
+  fills in around them (rebuild with `node scripts/build-galaxy-photos.mjs`). Credits:
+  - Andromeda Galaxy (M31): Local Group Survey Team and T.A. Rector (University of Alaska Anchorage).
+  - Triangulum Galaxy (M33): ESO.
+  - Bode's Galaxy (M81): N.A.Sharp/NOIRLab/NSF/AURA.
+  - Cigar Galaxy (M82): KPNO/NOIRLab/NSF/AURA/Steve Peterson/ Katy Garmany.
+  - Whirlpool Galaxy (M51): NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA).
+  - Pinwheel Galaxy (M101): T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA).
+  - Sombrero Galaxy (M104): NASA/ESA and The Hubble Heritage Team (STScI/AURA).
+  - Southern Pinwheel (M83): CTIO/NOIRLab/DOE/NSF/AURA; Acknowledgment: M. Soraisam (University of Illinois); Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin.
+  - NGC 1300: NASA, ESA, and The Hubble Heritage Team (STScI/AURA).
+  - Great Barred Spiral (NGC 1365): Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA; Image processing: Travis Rector (University of Alaska Anchorage/NSF NOIRLab), Jen Miller (Gemini Observatory/NSF NOIRLab), Mahdi Zamani & Davide de Martin (NSF NOIRLab).
+  - Sculptor Galaxy (NGC 253): ESO/INAF-VST; Acknowledgement: A. Grado/L. Limatola/INAF-Capodimonte Observatory.
+  - Centaurus A: ESO.
+  - Needle Galaxy (NGC 4565): KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block.
+  - Black Eye Galaxy (M64): NOIRLab/NSF/AURA.
+  - Sunflower Galaxy (M63): N.A.Sharp/NOIRLab/NSF/AURA.
+  - M106: KPNO/NOIRLab/NSF/AURA; Acknowledgment: PI: M.T. Patterson (New Mexico State University); Image processing: T.A. Rector (University of Alaska Anchorage), M. Zamani & D. de Martin.
+  - Phantom Galaxy (M74): Todd Boroson/NOIRLab/NSF/AURA.
+  - M66: NOIRLab/NSF/AURA.
+  - NGC 300: ESO.
+  - NGC 55: ESO.
+  - NGC 4945: ESO.
+  - Fireworks Galaxy (NGC 6946): KPNO/NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage)/H. Schweiker (WIYN).
+  - NGC 7331: KPNO/NOIRLab/NSF/AURA/Paul Mortfield and Dietmar Kupke/Flynn Haase.
+  - Virgo A (M87): ESO.
+  - NGC 1232: ESO.
 - Webb's nebula views for the Webb flight (CC BY 4.0, ESA/Webb, esawebb.org), reprojected with the
   coordinates the archive gives (rebuild with `node scripts/build-webb-views.mjs`). Credits:
   - Crab Nebula: NASA, ESA, CSA, STScI, T. Temim (Princeton University).
