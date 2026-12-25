@@ -14,6 +14,7 @@ Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey:
 | `astrarium/app/` | The Astrarium app itself, at bhanuastro.in/astrarium/app/: a copy of the built app. To update it, replace this folder's contents with a new build |
 | `labs/` | The Labs, at bhanuastro.in/labs/: the Deep Space, Physics and MSc pages of beyondthesky.in, built from the same source in this site's brand kit. It is a built copy: to update it, run `npx vite build --config labs/vite.labs.config.js` in `horizons-export/apps/web` of the beyondthesky_new repository and replace this folder's contents with `labs/dist/` (see `labs/README.md` there) |
 | `quiz/` | The Space Quiz, at bhanuastro.in/quiz/: 240+ questions in six levels (Easy to PhD), plain JavaScript in this site's palette. `questions.js` is copied from beyondthesky.in (`horizons-export/apps/web/src/data/quizQuestions.js` in beyondthesky_new); copy it over again to update. Best scores stay on the visitor's device |
+| `equations/` | Universe of Equations, at bhanuastro.in/equations/: 661 equations, a solver and a 3D studio. It is a built copy of prime-27/universe-of-equations-web in this site's brand: to update it, run `python3 tools/build-equations.py path/to/universe-of-equations-web` |
 | `legal/` | Copyright, terms of use, privacy and credits, for the site and for Astrarium (linked from every footer) |
 | `assets/` | Site files, such as the favicon |
 | `brand/` | The brand kit: brand book, the thirteen-stop journey, design tokens, logos and patterns |

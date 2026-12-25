@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070f">
+<title>Equation solver and 3D studio | Bhanu Prakash</title>
+<meta name="description" content="Solve, graph, differentiate and integrate equations step by step, convert units, and explore eight physics models in 3D.">
+<link rel="canonical" href="https://bhanuastro.in/equations/lab.html">
+<meta name="author" content="Bhanu Prakash">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bhanu Prakash">
+<meta property="og:title" content="Equation solver and 3D studio">
+<meta property="og:description" content="Solve, graph, differentiate and integrate equations step by step, convert units, and explore eight physics models in 3D.">
+<meta property="og:url" content="https://bhanuastro.in/equations/lab.html">
+<meta property="og:image" content="https://bhanuastro.in/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="brand.css">
+<script src="lab.js" defer></script>
+<script src="renderer.js" defer></script>
+<script src="space.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar"><a href="../" class="home"><img src="../assets/app-icon.svg" alt="" width="28" height="28"> <span>Bhanu Prakash</span></a><nav class="links" aria-label="Site"><a href="./">Atlas</a><a href="#solver">Solver</a><a href="#studio">3D studio</a></nav></header>
+<main>
+<section id="solver">
+<small>UNIVERSE OF EQUATIONS</small>
+<h1>Equation solver</h1>
+<form id="work">
+<label>Operation<select id="operation"><option>Solve</option><option>Graph</option><option>Differentiate</option><option>Integrate</option><option>Units</option></select></label>
+<label><span id="prompt">Equation</span><input id="entry" required maxlength="180" value="x^2 - 5*x + 6 = 0" spellcheck="false"></label>
+<label><span id="target">Variable</span><input id="unknown" required maxlength="45" value="x"></label>
+<button>Calculate</button>
+</form>
+<p id="hint">Use single letters for unknowns, * for multiplication and ^ for powers. Angles use radians.</p>
+<div id="examples"></div>
+<div class="output"><article><small>WORKING</small><div aria-live="polite" id="steps"></div></article>
+<canvas id="plot" width="900" height="570" aria-label="Graph of the expression"></canvas></div>
+</section>
+<section id="studio" hidden>
+<small>UNIVERSE OF EQUATIONS</small>
+<h1>3D studio</h1>
+<div class="studio">
+<div class="scene"><canvas id="world" width="960" height="720" aria-label="Rotatable three dimensional simulation"></canvas>
+<div class="caption">Drag to rotate · Scroll or pinch to zoom</div></div>
+<article>
+<label>Experiment<select id="model"></select></label>
+<h2 id="law"></h2><p id="explain"></p>
+<div id="sliders"></div>
+<div class="actions"><button id="motion">Pause</button><button id="reset">Reset</button></div>
+<a id="read">Study the equation →</a>
+</article>
+</div>
+</section>
+</main>
+<footer class="site"><a href="../">← Back to the universe</a> · © 2026 Bhanu Prakash · <a href="../legal/">Legal &amp; privacy</a></footer>
+</body></html>

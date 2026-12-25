@@ -267,6 +267,7 @@ function Nav({ active }) {
       <a href="labs/" className="astro" title="Labs: Deep Space, Physics and MSc labs, running in the browser">Labs</a>
       <a href="astrarium/" className="astro" title="Astrarium: a universe sandbox built on real data">Astrarium</a>
       <a href="quiz/" className="astro" title="Space Quiz: 240 astronomy questions, Easy to PhD">Quiz</a>
+      <a href="equations/" className="astro" title="Universe of Equations: 661 equations with live models, a solver and a 3D studio">Equations</a>
       <a href="#contact" className="cta">Contact</a>
     </nav></header>`;
 }

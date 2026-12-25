@@ -1,0 +1,28 @@
+/* Shared by the atlas and the lab: this site's header, footer and type. */
+:root{--void:#05070f;--night:#0a0e1d;--hair:rgba(190,200,235,.16);--star:#f1eee6;--star-2:#c9c9d6;--dim:#9aa1bb;--amber:#ffc27a;--ice:#8fd3ff;
+--gut:max(16px,env(safe-area-inset-left,0px));color-scheme:dark}
+body{background:var(--void) radial-gradient(1200px 600px at 80% -10%,rgba(143,211,255,.07),transparent 60%);color:var(--star);font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.formula,.hero h1{font-family:"Space Grotesk","Segoe UI",system-ui,sans-serif;font-weight:500}
+:focus-visible{outline:1.5px solid var(--amber);outline-offset:3px}
+header.bar{position:sticky;top:0;z-index:20;width:auto;margin:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--gut);border-bottom:1px solid var(--hair);background:rgba(5,7,15,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:15px}
+.bar a{color:var(--star);text-decoration:none}
+.bar .home{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;min-width:0;white-space:nowrap}
+.bar .links{display:flex;gap:18px;font:12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.bar .links a{color:var(--star-2)}
+.bar .links a:hover,.bar .links a[aria-current]{color:var(--amber)}
+@media(max-width:480px){.bar .links{gap:12px;letter-spacing:.04em}}
+footer.site{max-width:1440px;margin:0 auto;padding:26px 38px 40px;border-top:1px solid var(--hair);font:13px/1.7 "IBM Plex Mono",ui-monospace,monospace;color:var(--dim)}
+footer.site a{color:var(--star-2)}
+@media(max-width:850px){footer.site{padding:22px 16px 34px}}
+.lab-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lab-nav a{border:1px solid var(--hair);border-radius:999px;background:none;color:var(--star);font-weight:500;padding:11px 18px}
+.lab-nav a:hover{background:none;border-color:var(--amber);color:var(--amber)}
+.eq-symbol{color:var(--ice)}
+.sidebar,.stage,.lower-card,.studio-card,.field-card{background:rgba(15,20,39,.6)}
+.stage{box-shadow:none}
+.hero h1 span{color:inherit}
+.search input{font-size:16px;height:42px}
+.icon-btn,.small-btn,.chip,.studio-tab,.library-tab{min-height:34px}
+.eyebrow{font-size:12px}
+main>section{scroll-margin-top:60px}
+@media(max-width:560px){.stage-label,.stage-head small,.param label,.param output{font-size:13px}.desc,.studio-pane,.break-text,.context-box p,.overview-head p{font-size:15px}.eq-name{font-size:14px}.field-map{grid-template-columns:repeat(6,190px)}.eq-list{grid-template-columns:minmax(0,1fr)}.studio-tabs{flex-wrap:wrap}.timecode{width:auto}}
