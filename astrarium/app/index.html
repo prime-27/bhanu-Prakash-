@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-    <script type="module" crossorigin src="./assets/index-XB3Ekp1_.js"></script>
+    <script type="module" crossorigin src="./assets/index-0L8ulA6t.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-P3_7Yxt7.css">
   </head>
   <body>
@@ -159,7 +159,7 @@
         </section>
         <section data-pane="layers" data-icon="✨" data-title="Layers">
           <label class="small" title="See the whole sky as telescopes do in other kinds of light: real all-sky surveys, from radio waves to gamma rays, at their true positions">Wavelength
-            <select id="sky-band"><option value="">Visible light (what your eyes see)</option></select>
+            <select id="sky-band"><option value="">Visible light (what your eyes see)</option><optgroup label="Not light: atoms from the Solar System's edge"><option value="ibex-0.71">IBEX atoms (0.7 keV)</option><option value="ibex-1.11">IBEX atoms (1.1 keV, clearest ribbon)</option><option value="ibex-1.74">IBEX atoms (1.7 keV)</option><option value="ibex-2.73">IBEX atoms (2.7 keV)</option><option value="ibex-4.29">IBEX atoms (4.3 keV)</option></optgroup></select>
           </label>
           <p class="muted small" id="sky-band-info"></p>
           <label class="check" title="Every catalogued HII region (pink), planetary nebula (teal), supernova remnant (pale blue), dark nebula (brown) and reflection nebula (blue), outlined at its real size"><input id="opt-sky-nebulae" type="checkbox" checked /> <span id="sky-nebula-count">Nebulae from real catalogues</span></label>
@@ -191,6 +191,11 @@
           <label class="check"><input id="opt-sky-roman" type="checkbox" checked /> Show them in the sky</label>
           <ul id="roman-list" class="list"></ul>
           <p class="muted small" id="roman-info"></p>
+          <h3>X-ray directions (IXPE)</h3>
+          <p class="muted small">Light can shake in a preferred direction: it is polarised. NASA's IXPE measures that for X-rays from neutron stars, black holes and glowing nebulae. Each bar shows the direction on the sky, and a longer bar means more strongly lined up. A thin green bar is the magnetic field, where the X-rays reveal it.</p>
+          <label class="check"><input id="opt-sky-ixpe" type="checkbox" /> Show the bars in the sky</label>
+          <ul id="ixpe-list" class="list"></ul>
+          <p class="muted small" id="ixpe-info"></p>
         </section>
       </aside>
 
@@ -472,6 +477,7 @@
             <label class="check"><input id="opt-orbits" type="checkbox" checked /> Orbit path</label>
             <label class="check"><input id="opt-hz" type="checkbox" /> Habitable zones</label>
             <label class="check"><input id="opt-lagrange" type="checkbox" /> Lagrange points</label>
+            <label class="check" title="NASA's IBEX map of atoms arriving from the edge of the Solar System (1.1 keV, 2009–2022), painted on the heliopause in the direction they come from. IBEX measured directions, not distances: the ribbon may lie farther out. Zoom out past Neptune in the Solar System to see it"><input id="opt-ibex" type="checkbox" checked /> IBEX ribbon</label>
           </div>
           <div class="row buttons">
             <button id="btn-clear-trails">Clear trails</button>

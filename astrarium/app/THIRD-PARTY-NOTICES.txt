@@ -675,6 +675,11 @@ SOFTWARE.
 - Giant radio galaxies (`node scripts/build-giant-radio-galaxies.mjs`): Oei et al. 2023, A&A 672,
   A163, via VizieR (J/A+A/672/A163), from the LOFAR Two-metre Sky Survey DR2 (Shimwell et al. 2022,
   A&A 659, A1); Alcyoneus: Oei et al. 2022, A&A 660, A2.
+- Atoms from the edge of the Solar System (`node scripts/build-ibex.mjs`): IBEX-Hi Data Release 18
+  (2009–2022), from the IBEX mission and instrument teams and NASA's Space Physics Data Facility
+  (spdf.gsfc.nasa.gov). The ribbon's circle: Funsten et al. 2013, ApJ 776, 30.
+- X-ray polarisation (`src/sim/ixpe.ts`, checked by `node scripts/check-ixpe.mjs`): NASA/ASI IXPE,
+  with the paper for each source named in the app; positions from SIMBAD (CDS, Strasbourg).
 - Neutron-star masses and radii from NASA's NICER (`src/sim/nicer.ts`, checked by
   `node scripts/check-nicer.mjs`): Riley et al. 2019 (ApJL 887, L21) and Miller et al. 2019 (ApJL
   887, L24) for PSR J0030+0451; Riley et al. 2021 (arXiv:2105.06980) and Miller et al. 2021
