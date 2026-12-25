@@ -1,6 +1,6 @@
 # Bhanu Prakash: astronomer, stargazing expert and developer
 
-Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey: from a hillside under the night sky, out past the Moon, planets, nebulae and galaxies to the cosmic web, and finally down to the smallest scale string theory describes. Every scene is made of particles drawn in the browser.
+Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey: from a hillside under the night sky, out past the Moon, planets, nebulae and galaxies to the cosmic web, and finally home to the human body, made of stardust, and back to the Big Bang. Every scene is made of particles drawn in the browser.
 
 ## What's in this repository
 
@@ -9,7 +9,7 @@ Personal portfolio website for Bhanu Prakash. Scrolling the page is one journey:
 | `index.html` | The page: metadata, fonts and script tags |
 | `css/styles.css` | All styles, built on the brand kit's tokens |
 | `js/universe.js` | The WebGL particle universe: thirteen formations and the scroll-driven journey |
-| `js/app.js` | The React interface: navigation, sections, Cassiopeia expertise map, star-life process, vibrating strings, projects, gallery, astrophotography stacking demo and contact form |
+| `js/app.js` | The React interface: navigation, sections, Cassiopeia expertise map, star-life process, rippling dividers, stardust lab, projects, gallery, astrophotography stacking demo and contact form |
 | `astrarium/` | The Astrarium page: what the universe sandbox is, screenshots, and a click-to-start live preview |
 | `astrarium/app/` | The Astrarium app itself, at bhanuastro.in/astrarium/app/: a copy of the built app. To update it, replace this folder's contents with a new build |
 | `labs/` | The Labs, at bhanuastro.in/labs/: the Deep Space, Physics and MSc pages of beyondthesky.in, built from the same source in this site's brand kit. It is a built copy: to update it, run `npx vite build --config labs/vite.labs.config.js` in `horizons-export/apps/web` of the beyondthesky_new repository and replace this folder's contents with `labs/dist/` (see `labs/README.md` there) |
@@ -32,8 +32,8 @@ On top of the particles, the universe follows real physics. Each layer is explai
 | Hawking radiation | Sagittarius A* | Faint particles escaping the shadow's edge while their partners fall in |
 | Dark matter | The Milky Way | An invisible halo that the cursor reveals |
 | Dark energy | The cosmic web | The web and the grid under it expand faster and faster as you scroll |
-| Loop quantum gravity | The smallest scale | The spacetime grid becomes a woven lattice of loops |
-| Quantum uncertainty | The smallest scale | Each point is a fuzzy cloud until the cursor measures it |
+| Stellar nucleosynthesis | We are stardust | A human figure coloured by where its mass was made, fed by dust from four sources |
+| Quantum uncertainty | We are stardust | Each point is a fuzzy cloud until the cursor measures it |
 | Special relativity | Everywhere | Scroll fast and stars crowd ahead and turn bluer (aberration and Doppler shift); scroll back and they redden |
 | Kepler's laws | The Solar System | Elliptical orbits (Mercury and Mars stretched), with a wedge behind Mars sweeping equal areas in equal times |
 | Nuclear fusion | The Solar System | Flashes in the Sun's core |
@@ -43,8 +43,8 @@ On top of the particles, the universe follows real physics. Each layer is explai
 | Doppler beaming | Sagittarius A* | The side of the disk moving toward you is brighter and bluer |
 | Tidal stretching | Sagittarius A* | The disk stretches toward the hole near the cursor |
 | Gravitational waves | Andromeda | Spiral ripples across the grid from a pair of black holes |
-| Quantum entanglement | The smallest scale | Paired clouds: measure one and both settle, one amber and one blue |
-| Vacuum fluctuations | The smallest scale | Particle pairs flickering in and out of empty space |
+| Quantum entanglement | We are stardust | Paired clouds: measure one and both settle, one amber and one blue |
+| Vacuum fluctuations | We are stardust | Particle pairs flickering in and out of empty space |
 | Cosmic inflation and the CMB | The Big Bang (chapter XIII) | One bright point expands; matter gathers into clusters inside the speckled cosmic microwave background. "Replay the Big Bang" restarts it |
 
 The numbers for each stop (grid depth, lens strength and the notes) are in the `PHYS` list in `js/universe.js`.

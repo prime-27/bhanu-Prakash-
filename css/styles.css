@@ -606,6 +606,13 @@ footer{border-top:0}
 .duality-note{max-width:70ch;margin:28px 0 0;color:var(--star-2)}
 .stringlab{margin-top:32px;padding:var(--space-6);border:1px solid var(--line);border-radius:var(--radius-md);background:rgba(10,14,29,.7);backdrop-filter:blur(var(--blur-glass))}
 .stringlab .lab{width:100%;height:170px;display:block;margin:10px 0 14px}
+.stardust .lab{height:290px}
+.stardust .lab-ctl > div button{min-width:44px;min-height:44px;padding:10px 12px;text-align:center;text-transform:none;font-size:13px}
+.stardust .lab-text{min-height:9.5em}
+.stardust .lab-text p{margin:0}
+.el-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px!important}
+.el-h b{font-family:var(--display);font-size:20px;font-weight:500}
+.el-h span{font-family:var(--mono);font-size:12.5px;color:var(--amber)}
 .lab-ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .lab-ctl > div{display:flex;gap:6px;flex-wrap:wrap}
 .lab-ctl > div:last-child button{min-width:36px;padding:9px 10px}

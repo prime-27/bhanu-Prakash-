@@ -145,21 +145,38 @@ function fWeb(){
   return f;
 }
 
-function fStrings(){
-  const f=mk();let i=bgStars(f,0,N*.05|0);
-  const cells=[];for(let gx=-4;gx<=4;gx++)for(let gy=-2;gy<=2;gy++){if(Math.abs(gx)<=1&&Math.abs(gy)<=1)continue;cells.push([gx*.8,gy*.8]);}
-  for(let j=0,nl=N*.28|0;j<nl;j++){const c=cells[j%cells.length],a=R()*TAU,r=.14+((j%cells.length)%3)*.045,b=.22+R()*.18;
-    set(f,i++,c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,-.5,12,b*.75,b*.85,b*1.2,1.2);}
-  const n=5,pw=(z,e)=>{const r=Math.hypot(z[0],z[1]),t=Math.atan2(z[1],z[0]),m=Math.pow(r,e);return[m*Math.cos(t*e),m*Math.sin(t*e)];},
-    rotc=(z,g)=>[z[0]*Math.cos(g)-z[1]*Math.sin(g),z[0]*Math.sin(g)+z[1]*Math.cos(g)],al=Math.PI/4;
-  for(let k=0;k<14;k++){const s=onSphere(),r=1.25+R()*.35;for(let j=0;j<40;j++){set(f,i++,s[0]*r,s[1]*r*.7,s[2]*r,16,.5,.5,.55,1.5);set(f,i++,-s[0]*r,-s[1]*r*.7,-s[2]*r,17,.5,.5,.55,1.5);}}
-  for(let j=0,n=N*.015|0;j<n;j++){const s=onSphere(),r=.3+Math.cbrt(R())*2;for(const k of[18,19])set(f,i++,s[0]*r*1.3,s[1]*r*.8,s[2]*r,k,.55,.6,.8,1.3);}
-  const COL=[[1,.76,.48],[.66,.78,1],[.95,.93,.9]];
-  while(i<N){const k1=(R()*n)|0,k2=(R()*n)|0,a=(R()*2-1)*1.05,b=R()*Math.PI/2;
-    const ch=[Math.cosh(a)*Math.cos(b),Math.sinh(a)*Math.sin(b)],sh=[Math.sinh(a)*Math.cos(b),Math.cosh(a)*Math.sin(b)];
-    const z1=rotc(pw(ch,2/n),TAU*k1/n),z2=rotc(pw([sh[1],-sh[0]],2/n),TAU*k2/n);
-    const c=COL[(k1+k2)%3],v=.2+R()*.22;
-    set(f,i++,z1[0]*.95,z2[0]*.95,(Math.cos(al)*z1[1]+Math.sin(al)*z2[1])*.95,0,c[0]*v,c[1]*v,c[2]*v,1.05+R()*.5);}
+/* a standing figure, sampled at random: returns [x,y,z,part], part = 0 head, 1 neck, 2 torso, 3 arm, 4 leg. core = near the bones */
+const LIMBS=[[.24,.6,0,.38,.25,.02,.056,.043,3,.13],[.38,.25,.02,.5,-.06,.07,.042,.028,3,.09],[.5,-.06,.07,.535,-.17,.09,.034,.022,3,.03],
+  [.1,-.02,0,.125,-.53,.015,.098,.062,4,.3],[.125,-.53,.015,.145,-1,-.02,.062,.036,4,.19],[.145,-1.02,-.03,.17,-1.04,.13,.036,.03,4,.03]];
+const TORSO=[[.7,.07],[.64,.2],[.57,.255],[.42,.205],[.18,.155],[0,.185],[-.1,.17]];
+function bodyPoint(rnd,core){
+  const a=rnd()*TAU,q=core?rnd()*.28:rnd()<.5?.9+rnd()*.1:Math.sqrt(rnd()),t=rnd();let w=rnd();
+  if(w<.1){const c=rnd()*2-1,s=Math.sqrt(1-c*c),k=core?.86:q;return[Math.cos(a)*s*.118*k,.93+c*.155*k,Math.sin(a)*s*.135*k,0];}
+  if(w<.12)return[Math.cos(a)*.052*q,.7+t*.1,Math.sin(a)*.052*q,1];
+  if(w<.47){const y=.7-t*.8;let k=0;while(k<TORSO.length-2&&y<TORSO[k+1][0])k++;const[A,B]=[TORSO[k],TORSO[k+1]],hw=lerp(A[1],B[1],(A[0]-y)/(A[0]-B[0]));
+    return core?[(rnd()<.45?0:Math.cos(a)*hw*.75)+(rnd()-.5)*.02,y,Math.sin(a)*.03-.02,2]:[Math.cos(a)*hw*q,y,Math.sin(a)*Math.min(hw*.6,.115)*q,2];}
+  w=rnd()*.77;let L=LIMBS[0];for(const l of LIMBS){L=l;if((w-=l[9])<0)break;}
+  const side=rnd()<.5?-1:1,r=lerp(L[6],L[7],t)*q;
+  return[side*(lerp(L[0],L[3],t)+Math.cos(a)*r),lerp(L[1],L[4],t)+(L[8]===4&&L[2]===-.03?Math.sin(a)*r:0),lerp(L[2],L[5],t)+(L[2]===-.03?0:Math.sin(a)*r),L[8]];
+}
+/* where a human body's mass was made: exploding massive stars 73%, dying low-mass stars 16.5%, the Big Bang 9.5%, white dwarfs 1% (NASA/CXC, after J. Johnson) */
+const ORIGIN=[[.73,[1,.7,.36],[1.25,.72]],[.895,[1,.38,.62],[-1.25,.62]],[.99,[.45,.78,1],[-1.2,-.72]],[1,[1,1,.95],[1.3,-.62]]];
+function fStardust(){
+  const f=mk();let i=bgStars(f,0,N*.07|0);
+  /* the four sources, and the dust streaming from each into the figure (kind 12) */
+  ORIGIN.forEach(([,c,p],k)=>{
+    for(let j=0,n=N*.022|0;j<n;j++){let x,y;const a=R()*TAU;
+      if(k===0){const r=.13*(1+.35*Math.sin(a*5)*Math.sin(a*3+1))+gauss()*.018;x=Math.cos(a)*r;y=Math.sin(a)*r;}
+      else if(k===1){const r=R()<.8?.1+gauss()*.012:Math.abs(gauss())*.012;x=Math.cos(a)*r*1.25;y=Math.sin(a)*r*.85;}
+      else if(k===2){x=gauss()*.07;y=gauss()*.07;}
+      else{const r=Math.abs(gauss())*.03;x=Math.cos(a)*r;y=Math.sin(a)*r;}
+      const b=.3+R()*.3;set(f,i++,p[0]+x,p[1]+y,-.35,1,c[0]*b,c[1]*b,c[2]*b,1.2+R()*.9);}
+    for(let j=0,n=N*.02|0;j<n;j++){const b=.55+R()*.4;set(f,i++,p[0]+gauss()*.05,p[1]+gauss()*.05,-.3,12,c[0]*b,c[1]*b,c[2]*b,1.2+R()*.6);}
+  });
+  for(let k=0;k<14;k++){const s=onSphere(),r=1.25+R()*.35;for(let j=0;j<40;j++){set(f,i++,s[0]*r,s[1]*r*.7,s[2]*r,16,.3,.3,.34,1.3);set(f,i++,-s[0]*r,-s[1]*r*.7,-s[2]*r,17,.3,.3,.34,1.3);}}
+  for(let j=0,n=N*.01|0;j<n;j++){const s=onSphere(),r=.6+Math.cbrt(R())*1.6;for(const k of[18,19])set(f,i++,s[0]*r*1.3,s[1]*r*.8,s[2]*r,k,.45,.5,.7,1.2);}
+  while(i<N){const p=bodyPoint(R),m=R(),o=ORIGIN.find(x=>m<=x[0])[1],hot=R()<.03,b=hot?1:.26+R()*.24;
+    set(f,i++,p[0]*1.04,p[1]*1.04,p[2]*1.04,0,o[0]*b,o[1]*b,o[2]*b,hot?2.5:1.25+R()*.6);}
   return f;
 }
 function fBang(){
@@ -218,11 +235,11 @@ const SCENES=[
   {name:"The cosmic web",light:["Redshifted galaxy light", "red", "Expanding space stretches light to longer, redder wavelengths on its way to us. That stretch tells us the distance."],make:fWeb,mode:4,km:1e9*LY,dist:()=>3.7,spin:()=>0,b:"to turn around",coord:"Filaments hundreds of millions of light-years long",beats:[
     "Galaxies gather along filaments hundreds of millions of light-years long, with vast empty voids between them.",
     "This cosmic web is the largest structure we know of.",
-    "From here the journey turns around and zooms in, past atoms and nuclei, to the smallest scale physics can describe."]},
-  {name:"The smallest scale",light:["Beyond light", "none", "No light could probe this scale: it would take energies about 10¹⁹ times a proton’s mass-energy."],make:fStrings,mode:10,km:1.6e-38,dist:h=>lerp(3.7,2.6,ease(h)),lab:true,spin:h=>h*1.4,b:"to go back to the beginning of time",coord:"Planck length · 1.6 × 10⁻³⁵ m",beats:[
-    "String theory proposes that at about 10⁻³⁵ m, the Planck length, everything is made of tiny vibrating strings.",
-    "Each way a string can vibrate would show up as a different particle, the way one guitar string plays many notes.",
-    "The theory needs extra dimensions curled up too small to see, often drawn as Calabi–Yau shapes. No experiment has tested it yet."]},
+    "From here the journey turns around and heads home, to something made from all of it."]},
+  {name:"We are stardust",light:["Infrared, about 0.01 mm", "red", "You glow too. A warm body shines in infrared light, at wavelengths about 20 times longer than your eyes can see."],make:fStardust,mode:10,km:1.7e-3,dist:h=>lerp(3.7,2.75,ease(h)),lab:true,spin:h=>h*1.4,b:"to see where your hydrogen began",where:"1.7 m tall · back on Earth",coord:"You · about 7 × 10²⁷ atoms",beats:[
+    "After a billion light-years, the journey comes home to something made from all of it: you.",
+    "About 73% of your body, by mass, was made by massive stars that exploded. Another 16.5% came from smaller stars, puffing off their outer layers as they died.",
+    "Nearly all the rest is hydrogen, and it is older than any star. It was made in the Big Bang, the last stop."]},
   {name:"The Big Bang",light:["Microwaves, about 1 mm", "radio", "The Big Bang’s afterglow left as visible light. Expanding space has stretched it into microwaves, now at 2.7 degrees above absolute zero."],make:fBang,mode:11,km:13.8e9*LY,dist:()=>3.6,final:true,bang:true,spin:()=>0,b:"",coord:"13.8 billion years ago · the oldest light, at 2.7 K",beats:[
     "Everything in the universe, every galaxy on this journey, was once packed into a space far smaller than an atom.",
     "13.8 billion years ago it began to expand, and it has been expanding ever since. The Big Bang was not an explosion in space: it was space itself stretching.",
@@ -230,7 +247,7 @@ const SCENES=[
 ];
 /* ---------- physics layers ----------
    gr: the spacetime sheet under each stop (general relativity). y = height below the scene, size = half-width,
-       a = brightness, M/s = depth and width of the central dip, weave = loop-quantum-gravity weave.
+       a = brightness, M/s = depth and width of the central dip, weave = woven grid (unused).
    Orbiting bodies (formation.bodies) add their own smaller dips. lens = Einstein radius for background stars. */
 const PHYS=[
   {gr:{y:-1.2,size:3,a:0,M:0,s:.5}},
@@ -262,11 +279,12 @@ const PHYS=[
     ["Gravitational waves","When Andromeda and the Milky Way merge, their central black holes will spiral together and shake spacetime, sending ripples across the grid like these. LIGO first detected such waves in 2015, from two black holes 1.3 billion light-years away."]]},
   {gr:{y:-1.35,size:3.6,a:1,M:0,s:.5},theory:[
     ["Dark energy","Space between the filaments keeps stretching, and in 1998 two teams found that the expansion is speeding up. The unknown cause is called dark energy, about 68% of the universe. Scroll on and watch the web, and the grid under it, spread faster and faster."]]},
-  {gr:{y:-1.1,size:3.2,a:1.7,M:0,s:.5,weave:1},theory:[
-    ["Loop quantum gravity","String theory’s main rival keeps Einstein’s spacetime but says it is not smooth. At the Planck scale it is woven from tiny loops, like cloth seen up close. The grid that followed you through the universe becomes that weave here. Like string theory, it has not been tested."],
-    ["Quantum uncertainty","At this scale everything is quantum. Each point of the shape is a fuzzy cloud of places it might be, until it is measured. It is the same rule that wipes out the stripes in the double-slit experiment.","Move your cursor or finger over the shape to measure it: the clouds snap to points."],
+  {gr:{y:-1.12,size:3.2,a:.8,M:.16,s:.3},theory:[
+    ["Stellar nucleosynthesis","Stars shine by fusing light nuclei into heavier ones: hydrogen to helium, helium to carbon and oxygen, and in massive stars all the way up to iron. In 1957 Margaret and Geoffrey Burbidge, William Fowler and Fred Hoyle showed how stars could build almost every element."],
+    ["General relativity · you","You have mass, so you bend spacetime too. The dip under the figure is hugely exaggerated: yours is real, but far too small to measure."],
+    ["Quantum uncertainty","Zoom into any of your atoms and everything is quantum. An electron has no exact place, only a fuzzy cloud of places it might be, until it is measured. The figure shimmers to show it.","Move your cursor or finger over the figure to measure it: the dust sharpens and brightens."],
     ["Quantum entanglement","The pairs of clouds on opposite sides are entangled. Measure one and its partner settles at the same moment, however far apart they are, one amber and one blue. Einstein called it spooky action at a distance; experiments since the 1980s show it is real.","Move your cursor or finger over one cloud of a pair."],
-    ["Vacuum fluctuations","Even empty space is never quite empty. Pairs of particles flicker into existence and vanish again almost at once, the flickers you see here."]]},
+    ["Vacuum fluctuations","Even the empty space inside your atoms is never quite empty. Pairs of particles flicker into existence and vanish again almost at once, the flickers you see here."]]},
   {gr:{y:-1.3,size:3.4,a:0,M:0,s:.5},theory:[
     ["Cosmic inflation","In the first tiny fraction of a second, space may have grown by a factor of at least 10²⁶, far faster than light, before settling into the slower expansion we see today."],
     ["The cosmic microwave background","For 380,000 years the universe was a glowing fog. When it cooled enough, light broke free. That light still fills the sky, discovered in 1965, and its hot and cold spots differ by only about 1 part in 100,000."]]}
@@ -293,6 +311,7 @@ const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹",sup=e=>String(e).replace("-","⁻").repl
 const sci=(v,u)=>{const e=Math.floor(Math.log10(v));return nf(v/Math.pow(10,e),1)+" × 10"+sup(e)+" "+u;};
 function fmtDist(km){
   if(km<1e-3)return sci(km*1000,"m");
+  if(km<.01)return nf(km*1000,1)+" m";
   if(km<1)return nf(km*1000)+" m";
   if(km<3)return km>=2?"Ground level":nf(km,1)+" km";
   if(km<1e3)return nf(km)+" km";
@@ -390,9 +409,9 @@ vec4 anim(vec4 p,float mode,float hold,float spin,out float sz,out float lit,out
   else if(mode<10.5){
     if(k>17.9){vec3 h=fract(sin(q*vec3(12.9,78.2,37.7)+q.yzx*5.1)*43758.5);float f=fract(uTime*(.25+h.x*.3)+h.y);
       q+=normalize(h-.5)*sin(3.14159*f)*.08*(k>18.5?1.:-1.);lit=pow(sin(3.14159*f),2.)*1.8;}
-    if(abs(k-12.)<.1){vec2 c=floor(q.xy/.8+.5)*.8;vec2 d=q.xy-c;float r=length(d),th=atan(d.y,d.x),n=2.+floor(aR.x*4.);
-      r*=1.+(.2+hold*.15)*sin(n*th+uTime*(1.4+n*.5)+spin*6.);q.xy=c+vec2(cos(th),sin(th))*r;q.z+=.05*sin(n*th-uTime*2.);}
-    else{q.xz=rot(uTime*.12+spin*2.)*q.xz;q.yz=rot(.35+sin(uTime*.2)*.15)*q.yz;q*=1.+.035*sin(length(q)*12.-uTime*3.);}
+    if(abs(k-12.)<.1){float f=fract(uTime*(.05+aR.y*.04)+aR.x*9.),e=f*f*(3.-2.*f);vec3 to=vec3((aR.z-.5)*.34,-.45+aR.w*1.15,0.);
+      vec2 n=normalize(vec2(-q.y,q.x));q=mix(q,to,e);q.xy+=n*sin(3.14159*f)*(.16+.1*aR.y);lit=sin(3.14159*f)*1.2;}
+    else{q.xz=rot(.5*sin(uTime*.22+spin*2.5))*q.xz;q.yz=rot(.05)*q.yz;}
   }
   else{
     /* the Big Bang: one bright point, inflation, then steady expansion; the afterglow appears once light breaks free */
@@ -429,11 +448,11 @@ void main(){
     vec3 h=fract(sin(vec3(dot(aR.xy,vec2(12.99,78.23)),dot(aR.zw,vec2(39.35,11.13)),dot(aR.xw,vec2(73.15,52.21)))+tq*vec3(.71,1.13,.37))*43758.55);
     p+=(aR.yzw-.5)*.05+(h-.5)*.32*(1.-near);vz=uDist-p.z;sp=p.xy*1.6/vz;sp.x/=uAspect;sp.x+=uShift;
     tint=mix(vec3(1.),abs(kind-16.)<.1?vec3(2.4,1.5,.6):vec3(.7,1.5,2.6),near);}
-  /* quantum uncertainty: at the Planck scale each point is a cloud until the cursor measures it */
+  /* quantum uncertainty: each point of the stardust figure is slightly fuzzy until the cursor measures it */
   float fz=(uModeA>9.5&&abs(aPA.w)<.1?1.-t:0.)+(uModeB>9.5&&abs(aPB.w)<.1?t:0.);
   if(fz>0.){float tq=uMotion>.5?floor(uTime*24.):0.;
     vec3 h=fract(sin(vec3(dot(aR.xy,vec2(12.99,78.23)),dot(aR.zw,vec2(39.35,11.13)),dot(aR.xw,vec2(73.15,52.21)))+tq*vec3(.71,1.13,.37))*43758.55);
-    p+=(h-.5)*.36*fz*(1.-near);vz=uDist-p.z;sp=p.xy*1.6/vz;sp.x/=uAspect;sp.x+=uShift;glow=1.+near*fz*.8;}
+    p+=(h-.5)*.035*fz*(1.-near);vz=uDist-p.z;sp=p.xy*1.6/vz;sp.x/=uAspect;sp.x+=uShift;glow=1.+near*fz*.8;}
   /* dark matter: invisible until the cursor passes over it */
   if(abs(kind-5.)<.1){glow=exp(-dot(dm,dm)/.14)*uReveal*2.2;}
   /* gravitational lensing of the background stars (point-lens images and magnification) */
@@ -470,7 +489,7 @@ void main(){vec2 q=gl_PointCoord-.5;float r=length(q),s=1.+vB*3.;
   float spikes=(exp(-abs(q.x)*130.)*exp(-abs(q.y)*6.5)+exp(-abs(q.y)*130.)*exp(-abs(q.x)*6.5))*vB;
   gl_FragColor=vec4(vC*(core*1.3+halo)+mix(vC,vec3(1.),.5)*spikes*.9,1.);}`;
 /* Spacetime sheet: a grid of lines bent by every mass in the scene (general relativity),
-   woven into loops at the Planck scale (loop quantum gravity). Two sheets, for the scene we leave and the one we reach. */
+   with an optional woven look (weave). Two sheets, for the scene we leave and the one we reach. */
 const GVS=`precision highp float;
 attribute vec3 aG;
 uniform vec4 uWA[6],uWB[6],uSA,uSB,uTA,uTB,uXA,uXB;
@@ -643,5 +662,5 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)kick();});
 resize();
 return{goTo(i){opts.scrollToP(i);}};
 }
-return{SCENES,ROMAN,reduced,init};
+return{SCENES,ROMAN,reduced,init,bodyPoint};
 })();

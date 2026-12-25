@@ -1,7 +1,7 @@
 /* Bhanu Prakash portfolio: React components (htm templates, no build step). */
 const { useState, useEffect, useRef, useCallback, useMemo } = React;
 const html = htm.bind(React.createElement);
-const { SCENES, ROMAN, reduced } = window.Universe;
+const { SCENES, ROMAN, reduced, bodyPoint } = window.Universe;
 const LASTI = SCENES.length - 1, WEB = SCENES.findIndex(s => s.name === "The cosmic web");
 const smooth = reduced ? "auto" : "smooth";
 const scrollToId = id => document.getElementById(id)?.scrollIntoView({ behavior: smooth });
@@ -121,9 +121,9 @@ function scrollToP(target) {
 const shiftFor = () => (innerWidth > 1020 ? .36 : 0);
 
 /* ---------- sparks overlay (Canvas 2D) ---------- */
-/* Strings: every divider on the site is a string you can pluck (1D wave equation, fixed ends). */
+/* Dividers: every line on the site ripples when touched (1D wave equation, fixed ends) and sheds stardust. */
 function startStrings(canvas) {
-  const ctx = canvas.getContext("2d"), rnd = Math.random, loops = [], sparks = [], STATE = new WeakMap(), NP = 72;
+  const ctx = canvas.getContext("2d"), rnd = Math.random, sparks = [], DUST = ["255,178,92", "255,178,92", "255,97,158", "115,199,255", "255,255,242"], STATE = new WeakMap(), NP = 72;
   let W = 1, H = 1, raf = 0, px = -1, py = -1, lastY = scrollY;
   const resize = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   const st = el => { let o = STATE.get(el); if (!o) { o = { y: new Float32Array(NP), v: new Float32Array(NP), e: 0 }; STATE.set(el, o); } return o; };
@@ -132,24 +132,24 @@ function startStrings(canvas) {
     const inner = el.querySelector(":scope > .inner") || el; const ri = inner.getBoundingClientRect(); return { x: ri.left, w: ri.width, y: r.top + .5 }; };
   const list = () => document.querySelectorAll("main > section.band, main > section.interlude, footer, [data-string]");
   const pluck = (o, at, amp) => { if (reduced) return; at = clamp(at, .04, .96); for (let i = 1; i < NP - 1; i++) { const u = i / (NP - 1); o.y[i] += amp * (u < at ? u / at : (1 - u) / (1 - at)); } };
+  const shed = (x, y, n, up = 0) => { if (reduced || sparks.length > 260) return; for (let k = 0; k < n; k++) sparks.push({ x: x + (rnd() - .5) * 26, y, vx: (rnd() - .5) * 1.6, vy: -rnd() * 1.6 + up, life: 1, s: 1 + rnd() * 1.6, c: DUST[(rnd() * DUST.length) | 0] }); };
   const onMove = e => {
     const x = e.clientX, y = e.clientY;
     if (py >= 0) for (const el of list()) { const g = geom(el); if (g.y < -5 || g.y > H + 5) continue;
-      if ((py - g.y) * (y - g.y) < 0 && x > g.x && x < g.x + g.w) pluck(st(el), (x - g.x) / g.w, clamp((y - py) * .9, -16, 16)); }
+      if ((py - g.y) * (y - g.y) < 0 && x > g.x && x < g.x + g.w) pluck(st(el), (x - g.x) / g.w, clamp((y - py) * .9, -16, 16)), shed(x, g.y, 9); }
     px = x; py = y; kick();
   };
-  const onTap = e => { if (e.pointerType === "mouse") return; for (const el of list()) { const g = geom(el); if (Math.abs(e.clientY - g.y) < 28 && e.clientX > g.x && e.clientX < g.x + g.w) pluck(st(el), (e.clientX - g.x) / g.w, 10); } kick(); };
+  const onTap = e => { if (e.pointerType === "mouse") return; for (const el of list()) { const g = geom(el); if (Math.abs(e.clientY - g.y) < 28 && e.clientX > g.x && e.clientX < g.x + g.w) pluck(st(el), (e.clientX - g.x) / g.w, 10), shed(e.clientX, g.y, 14); } kick(); };
   const onPluck = e => { const el = e.detail.el; if (el) pluck(st(el), e.detail.at ?? .5, e.detail.amp ?? 8); kick(); };
   const onBurst = e => { if (reduced) return; const { x, y, n = 24, speed = 4 } = e.detail;
-    for (let k = 0; k < Math.max(3, n / 6); k++) { const a = rnd() * 6.283, v = speed * (.25 + rnd() * .5); loops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 5 + rnd() * 9, m: 2 + ((rnd() * 4) | 0), ph: rnd() * 6, life: 1 }); }
-    for (let k = 0; k < n / 2; k++) { const a = rnd() * 6.283, v = speed * (.3 + rnd()); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1 }); }
+    for (let k = 0; k < n; k++) { const a = rnd() * 6.283, v = speed * (.3 + rnd()); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, s: 1 + rnd() * 1.6, c: DUST[(rnd() * DUST.length) | 0] }); }
     kick(); };
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   function frame() {
     raf = 0; ctx.clearRect(0, 0, W, H);
     const navB = (document.querySelector(".top")?.getBoundingClientRect().bottom) || 0, hudT = (document.querySelector(".hudbar")?.getBoundingClientRect().top) || H;
     ctx.save(); ctx.beginPath(); ctx.rect(0, navB, W, hudT - navB + 3); ctx.clip();
-    const dy = scrollY - lastY; lastY = scrollY; let busy = loops.length + sparks.length > 0;
+    const dy = scrollY - lastY; lastY = scrollY; let busy = sparks.length > 0;
     for (const el of list()) {
       const g = geom(el); if (g.y < -10 || g.y > H + 10 || g.w < 10) continue; const o = st(el);
       if (Math.abs(dy) > 1 && !reduced && Math.abs(g.y - H * .5) < H * .45) for (let i = 1; i < NP - 1; i++) o.v[i] += Math.sin(Math.PI * i / (NP - 1)) * clamp(dy, -40, 40) * .006;
@@ -168,12 +168,8 @@ function startStrings(canvas) {
         ctx.lineWidth = 1.2; ctx.strokeStyle = `rgba(255,194,122,${(.75 * k).toFixed(3)})`; ctx.stroke(); ctx.globalCompositeOperation = "source-over"; }
     }
     ctx.globalCompositeOperation = "lighter";
-    for (let i = loops.length - 1; i >= 0; i--) { const L = loops[i]; L.x += L.vx; L.y += L.vy; L.vx *= .96; L.vy *= .96; L.ph += .3; L.life -= .014; L.r += .15;
-      if (L.life <= 0) { loops.splice(i, 1); continue; }
-      ctx.beginPath(); for (let k = 0; k <= 40; k++) { const t = k / 40 * 6.283, r = L.r * (1 + .28 * Math.sin(L.m * t + L.ph)); const X = L.x + Math.cos(t) * r, Y = L.y + Math.sin(t) * r; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
-      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${L.m % 2 ? "255,194,122" : "241,238,230"},${(L.life * .8).toFixed(3)})`; ctx.stroke(); }
-    for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += .06; p.vx *= .98; p.life -= .025;
-      if (p.life <= 0) { sparks.splice(i, 1); continue; } ctx.fillStyle = `rgba(241,238,230,${p.life.toFixed(3)})`; ctx.fillRect(p.x, p.y, 1.6, 1.6); }
+    for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .98; p.life -= .016;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; } ctx.fillStyle = `rgba(${p.c},${(p.life * .22).toFixed(3)})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 2.4, 0, 6.283); ctx.fill(); ctx.fillStyle = `rgba(${p.c},${p.life.toFixed(3)})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * .8, 0, 6.283); ctx.fill(); }
     ctx.globalCompositeOperation = "source-over"; ctx.restore();
     if (busy || Math.abs(dy) > 0) kick();
   }
@@ -215,7 +211,7 @@ function useDialog() {
 /* ---------- small components ---------- */
 const Ph = ({ children }) => html`<span className="ph">${children}</span>`;
 const Logo = () => html`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#9aa1bb" strokeWidth="1.6"/><path d="M11 44 L23 34 L33 38 L44 23 L52 25" fill="none" stroke="#9aa1bb" strokeWidth="1.4" strokeDasharray="3 3" strokeLinecap="round"/><g fill="#f1eee6"><circle cx="11" cy="44" r="2.5"/><circle cx="23" cy="34" r="2.5"/><circle cx="33" cy="38" r="2.5"/><circle cx="52" cy="25" r="2.5"/></g><circle cx="44" cy="23" r="4.2" fill="#ffc27a"/></svg>`;
-const fmtKm = km => { const LY = 9.461e12; if (km < 1e-3) { const m = km * 1000, e = Math.floor(Math.log10(m)); return (m / Math.pow(10, e)).toFixed(1) + " × 10" + String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]) + " m"; } if (km < 3) return "Ground level"; if (km < 1e6) return Math.round(km).toLocaleString("en") + " km"; if (km < 1e9) return Math.round(km / 1e6) + " million km"; if (km < 1e12) return (km / 1e9).toFixed(1) + " billion km"; const ly = km / LY; return ly < 1e6 ? Math.round(ly).toLocaleString("en") + " light-years" : ly < 1e9 ? (ly / 1e6).toFixed(1) + " million light-years" : (ly / 1e9).toFixed(1) + " billion light-years"; };
+const fmtKm = km => { const LY = 9.461e12; if (km < 1e-3) { const m = km * 1000, e = Math.floor(Math.log10(m)); return (m / Math.pow(10, e)).toFixed(1) + " × 10" + String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]) + " m"; } if (km < .01) return (km * 1000).toFixed(1) + " m"; if (km < 3) return "Ground level"; if (km < 1e6) return Math.round(km).toLocaleString("en") + " km"; if (km < 1e9) return Math.round(km / 1e6) + " million km"; if (km < 1e12) return (km / 1e9).toFixed(1) + " billion km"; const ly = km / LY; return ly < 1e6 ? Math.round(ly).toLocaleString("en") + " light-years" : ly < 1e9 ? (ly / 1e6).toFixed(1) + " million light-years" : (ly / 1e9).toFixed(1) + " billion light-years"; };
 
 function Section({ id, label, title, lede, chapter, p, children }) {
   return html`<section className="band" id=${id} aria-labelledby=${id + "-h"} data-p0=${p[0]} data-p1=${p[1]} data-kind="content">
@@ -237,13 +233,13 @@ function Interlude({ i, p }) {
   const sc = SCENES[i];
   return html`<section className="interlude" data-p0=${p[0]} data-p1=${p[1]} data-kind="interlude" aria-labelledby=${"ch" + i}>
     <div className="inner"><div className="il">
-      <span className="label">Chapter ${ROMAN[i]} · ${sc.bang ? "13.8 billion years ago" : fmtKm(sc.km) + " from Earth"}</span>
+      <span className="label">Chapter ${ROMAN[i]} · ${sc.bang ? "13.8 billion years ago" : sc.where || fmtKm(sc.km) + " from Earth"}</span>
       <h2 id=${"ch" + i}>${sc.name}</h2>
       <p className="coordline">${sc.coord}</p>
       <ol>${sc.beats.map((b, k) => html`<li key=${k}>${b}</li>`)}</ol>
       <${SeenBy} sc=${sc}/>
       <${Theory} sc=${sc}/>
-      ${sc.lab && html`<${StringLab}/>`}
+      ${sc.lab && html`<${StardustLab}/>`}
       ${sc.bang && html`<button className="link replay" type="button" onClick=${() => window.dispatchEvent(new Event("universe:bang"))}>↻ Replay the Big Bang</button>`}
       ${sc.final ? html`<button className="link back" type="button" onClick=${() => scrollToP(0)}>↑ Travel back to Earth</button>` : html`<span className="hint">Keep scrolling ${sc.b} ↓</span>`}
     </div></div></section>`;
@@ -292,9 +288,9 @@ function Hero({ cueRef }) {
       <h1 id="hero-h">${CONTENT.hero.title}</h1>
       <p>${CONTENT.hero.text}</p>
       <div className="btns"><a className="btn" href="#projects">Explore My Work</a><a className="btn ghost" href="#contact">Get in Touch</a></div>
-      <p className="trip">Scroll to travel from this hillside to the edge of the observable universe, then down to the smallest scale. Thirteen stops, from 384,400 km out to a billion light-years, in to 10⁻³⁵ m, and back to the Big Bang.</p>
+      <p className="trip">Scroll to travel from this hillside out to the largest structures in the universe, then all the way home to you. Thirteen stops, from 384,400 km out to a billion light-years, in to the atoms you are made of, and back to the Big Bang.</p>
       <div className="hero-string" data-string="" data-tone="amber" ref=${hs} aria-hidden="true"></div>
-      <p className="trip strings-hint">String theory says everything is made of vibrating strings. So is this page: every line is a string you can pluck with your cursor or finger. Behind it all runs Einstein’s spacetime, a grid that bends under every mass you pass.</p>
+      <p className="trip strings-hint">You are made of stardust, and so is this page: brush any line with your cursor or finger to shake some loose. Behind it all runs Einstein’s spacetime, a grid that bends under every mass you pass.</p>
     </div></div>
     <div className="cue" ref=${cueRef} aria-hidden="true">Scroll to leave Earth<i></i></div>
   </section>`;
@@ -437,7 +433,7 @@ function Contact({ onToast }) {
   const a = k => ({ id: "f-" + k, "aria-invalid": errors[k] ? "true" : undefined, "aria-describedby": errors[k] ? "e-" + k : undefined });
   return html`<section className="band" id="contact" aria-labelledby="contact-h" data-p0="9.6" data-p1="10.3" data-kind="content"><div className="inner">
     <div className="arrive"><span className="label">Chapter ${ROMAN[WEB]} · ${fmtKm(SCENES[WEB].km)} from Earth</span>
-      <p>You have reached the cosmic web, where galaxies gather along filaments hundreds of millions of light-years long. Every stop so far can be seen or photographed from Earth. Keep scrolling: the journey turns around and zooms in to the smallest scale.</p><${Theory} sc=${SCENES[WEB]}/></div>
+      <p>You have reached the cosmic web, where galaxies gather along filaments hundreds of millions of light-years long. Every stop so far can be seen or photographed from Earth. Keep scrolling: the journey turns around and comes home, to you.</p><${Theory} sc=${SCENES[WEB]}/></div>
     <div className="contact">
     <div>
       <span className="label">Contact</span>
@@ -644,7 +640,7 @@ function startProcess(canvas, section, onStage, ctl = { mode: "formed", paused: 
     // the Milky Way band the stages sit along
     for (const q of band) { if (Math.abs(q[0] - camX) > 16) continue; const p = proj(q[0], q[1], q[2], camX); if (!p) continue;
       const a = q[3] * (.75 + .25 * Math.sin(t * 1.3 + q[5])); ctx.fillStyle = `rgba(${PCOL[q[4]]},${a.toFixed(3)})`; const s = q[3] > .6 ? 1.8 : 1.1; ctx.fillRect(p[0], p[1], s, s); }
-    /* a braid of vibrating strings: each strand plays a different mode, so they weave and cross */
+    /* a braid of star trails that weave and cross */
     { const NSTR = small ? 6 : 8, span = SP * (N - 1) + 6;
       for (let k = 0; k < NSTR; k++) {
         const n = 1 + (k % 4) + Math.floor(f * .6), ph = k * 1.7, A = (reduced ? .12 : .4) * (.5 + .5 * Math.abs(Math.sin(k * 2.3))), sp = .55 + k * .12, pts = [];
@@ -1121,52 +1117,73 @@ function Astrophotography() {
   <//>`;
 }
 
-/* ---------- String lab: one string, many notes ---------- */
-const MODES = [
-  { n: 1, open: "The lowest vibration of an open string is massless. In many string models, a state like this behaves as the photon, the particle of light.", closed: "One of the closed string’s lowest vibrations is massless and behaves like the graviton, the particle string theory proposes for gravity." },
-  { n: 2, open: "One step up the scale: more nodes, more energy. In string theory, more vibrational energy shows up as more mass.", closed: "A closed loop vibrates in waves running both ways around it, like a ring that rings." },
-  { n: 3, open: "Each higher harmonic would be a heavier particle, in steps set by the string’s tension.", closed: "Higher loop modes would also be heavier particles, far beyond anything a collider can make." },
-  { n: 4, open: "These heavy states are near the Planck scale, so no experiment has seen one.", closed: "That is the theory’s great difficulty: its predictions sit at energies we cannot reach." },
-  { n: 5, open: "In the theory, ordinary particles are the lightest notes; the rest are out of reach.", closed: "The same loop, a different note, a different particle." },
-  { n: 6, open: "Like a guitar string: the same string, playing higher and higher notes.", closed: "One kind of object, a whole spectrum of particles." }
+/* ---------- Stardust lab: pick an element in your body, see which star made it ---------- */
+const SOURCES = {
+  bang: ["The Big Bang", "115,199,255"], massive: ["Exploding massive stars", "255,178,92"], dying: ["Dying Sun-like stars", "255,97,158"],
+  dwarf: ["Exploding white dwarfs", "255,255,242"], merger: ["Merging neutron stars", "190,150,255"]
+};
+const ELEMENTS = [
+  { s: "O", n: "Oxygen", amt: "65% of your mass", src: ["massive"], where: "Most of it is in your body’s water.", how: "Massive stars fuse helium and carbon into oxygen, then scatter it when they explode as supernovae." },
+  { s: "C", n: "Carbon", amt: "18% of your mass", src: ["dying", "massive"], where: "It is the backbone of your DNA, proteins and fats.", how: "Stars fuse three helium nuclei into one carbon. Smaller stars puff it into space as they die; massive ones add more when they explode." },
+  { s: "H", n: "Hydrogen", amt: "10% of your mass", src: ["bang"], where: "Well over half of your atoms are hydrogen.", how: "No star made it. These nuclei formed in the first moments after the Big Bang, about 13.8 billion years ago." },
+  { s: "N", n: "Nitrogen", amt: "3% of your mass", src: ["dying"], where: "It is in every protein and every strand of your DNA.", how: "Sun-like stars, and stars a few times heavier, make it while burning hydrogen and shed it as they swell and die." },
+  { s: "Ca", n: "Calcium", amt: "About 1 kg", src: ["massive", "dwarf"], where: "Nearly all of it is in your bones and teeth.", how: "It forms in the violent last moments of exploding stars, both massive stars and white dwarfs.", core: 1 },
+  { s: "Fe", n: "Iron", amt: "About 4 g", src: ["dwarf", "massive"], where: "It carries oxygen in your blood.", how: "Much of it comes from white dwarfs, the cores of dead stars, blown apart in thermonuclear explosions. Massive stars made the rest.", blood: 1 },
+  { s: "I", n: "Iodine", amt: "About 0.02 g", src: ["merger"], where: "Most of it sits in your thyroid, a gland in your neck.", how: "Building it takes a flood of neutrons. Merging neutron stars are the leading suspect, and it is still being studied.", neck: 1 }
 ];
-function StringLab() {
-  const can = useRef(), [kind, setKind] = useState("open"), [n, setN] = useState(1), sref = useRef({ kind: "open", n: 1, kick: 1 });
-  useEffect(() => { Object.assign(sref.current, { kind, n, kick: 1.6 }); }, [kind, n]);
+function drawSource(ctx, key, x, y, r, t) {
+  const c = SOURCES[key][1], glow = (R, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill(); };
+  const dot = (X, Y, s, a = 1) => { ctx.fillStyle = `rgba(${c},${a})`; ctx.beginPath(); ctx.arc(X, Y, s, 0, 6.283); ctx.fill(); };
+  if (key === "bang") { glow(r * 1.5, .55); for (let k = 0; k < 70; k++) { const a = k * 2.4, f = (k / 70 + t * .08) % 1; dot(x + Math.cos(a) * f * r * 1.4, y + Math.sin(a) * f * r * 1.4, 1.2, 1 - f); } dot(x, y, r * .1); }
+  else if (key === "massive") { glow(r * 1.3, .4); for (let k = 0; k < 320; k++) { const h = Math.sin(k * 127.1) * 43758.5, g = Math.sin(k * 311.7) * 24634.6, u = h - Math.floor(h), v = g - Math.floor(g), a = u * 6.283, q = r * (.72 + .1 * Math.sin(a * 3 + 1) + .07 * Math.sin(a * 7) + (v < .3 ? -v * 1.6 : v * .34)) * (1 + .03 * Math.sin(t * 1.2 + a * 4)); dot(x + Math.cos(a) * q, y + Math.sin(a) * q, .7 + v * .9, .35 + .6 * v); } dot(x, y, 2.4); }
+  else if (key === "dying") { glow(r * 1.3, .32); for (const [q, w, a] of [[.62, 5, .3], [.62, 1.6, .85], [.95, 3, .16]]) { ctx.strokeStyle = `rgba(${c},${a})`; ctx.lineWidth = w; ctx.beginPath(); ctx.ellipse(x, y, r * q * 1.15 * (1 + .025 * Math.sin(t)), r * q * .85 * (1 + .025 * Math.sin(t)), -.4, 0, 6.283); ctx.stroke(); } dot(x, y, 2.8); }
+  else if (key === "dwarf") { const b = 1 + .25 * Math.sin(t * 3); glow(r * 1.1 * b, .5); ctx.strokeStyle = `rgba(${c},.65)`; ctx.lineWidth = 1; ctx.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * r * b, y + Math.sin(a) * r * b); } ctx.stroke(); dot(x, y, r * .13); }
+  else { glow(r * 1.3, .35); for (const s of [0, Math.PI]) { for (let k = 0; k < 46; k++) { const a = t * 2 + s - k * .11, q = r * (.3 + k * .016); dot(x + Math.cos(a) * q, y + Math.sin(a) * q * .7, k ? 1.2 : r * .12, k ? .6 * (1 - k / 46) : 1); } } }
+}
+function StardustLab() {
+  const can = useRef(), [k, setK] = useState(0), kref = useRef(0), redraw = useRef(() => {});
+  useEffect(() => { kref.current = k; redraw.current(); }, [k]);
   useEffect(() => {
-    const c = can.current, ctx = c.getContext("2d"); let raf = 0, t = 0, vis = false, W = 1, H = 1;
+    const c = can.current, ctx = c.getContext("2d"); let raf = 0, t = 1, vis = false, W = 1, H = 1;
+    const BODY = Array.from({ length: 2600 }, () => bodyPoint(Math.random)), BONES = Array.from({ length: 1100 }, () => bodyPoint(Math.random, true));
+    const dust = Array.from({ length: 70 }, () => [Math.random(), Math.random(), Math.random(), Math.random()]);
     const resize = () => { const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-    const frame = () => { raf = vis ? requestAnimationFrame(frame) : 0; t += reduced ? 0 : .016; const S = sref.current; S.kick += (1 - S.kick) * .03;
-      ctx.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2, w = S.n, A = Math.min(H * .28, 34) * S.kick, ph = Math.cos(t * (2 + w * 1.1));
-      ctx.lineCap = "round";
-      const draw = (pts, col, lw) => { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); };
-      if (S.kind === "open") {
-        const x0 = W * .14, x1 = W * .86, pts = [];
-        for (let i = 0; i <= 120; i++) { const u = i / 120; pts.push([x0 + (x1 - x0) * u, cy + A * Math.sin(Math.PI * w * u) * ph]); }
-        ctx.fillStyle = "rgba(143,211,255,.12)"; ctx.fillRect(x0 - 10, cy - H * .38, 6, H * .76); ctx.fillRect(x1 + 4, cy - H * .38, 6, H * .76);
-        ctx.fillStyle = "rgba(143,211,255,.7)"; ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.fillText("D-brane", x0 - 22, cy + H * .45); ctx.fillText("D-brane", x1 - 18, cy + H * .45);
-        draw(pts, "rgba(255,194,122,.12)", 7); draw(pts, "#ffc27a", 1.6);
-        [x0, x1].forEach(x => { ctx.fillStyle = "#f1eee6"; ctx.beginPath(); ctx.arc(x, cy, 3.5, 0, 6.283); ctx.fill(); });
-      } else {
-        const R = Math.min(H * .3, 70), pts = [];
-        for (let i = 0; i <= 160; i++) { const a = i / 160 * 6.283, r = R + A * .55 * (Math.sin(w * a - t * 2.2) * .5 + Math.sin(w * a + t * 2.2) * .5) * (w === 1 ? .6 : 1); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r * .8]); }
-        draw(pts, "rgba(255,194,122,.12)", 7); draw(pts, "#ffc27a", 1.6);
-      }
+    const draw = () => {
+      const E = ELEMENTS[kref.current], n = E.src.length, bx = W * .74, S = H * .425, by = H * .5, col = j => SOURCES[E.src[j % n]][1];
+      const P = p => [bx + p[0] * S, by - p[1] * S];
+      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
+      const target = E.neck ? [0, .74] : E.blood ? [-.04, .46] : [0, .35];
+      E.src.forEach((key, j) => {
+        const x = W * .2, y = H * (n === 1 ? .46 : j ? .74 : .24), r = Math.min(H * (n === 1 ? .2 : .13), W * .11);
+        drawSource(ctx, key, x, y, r, t);
+        const [tx, ty] = P(target);
+        for (const q of dust) { const f = (t * (.1 + q[1] * .08) + q[0]) % 1, e = f * f * (3 - 2 * f), X = x + (tx - x) * e, Y = y + (ty - y) * e + Math.sin(f * 3.14) * (q[2] - .5) * H * .3;
+          ctx.fillStyle = `rgba(${SOURCES[key][1]},${(Math.sin(f * 3.14) * .8).toFixed(3)})`; ctx.fillRect(X, Y, 1.7, 1.7); }
+        ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(201,201,214,.95)"; ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.textAlign = "center";
+        const words = SOURCES[key][0].split(" "), cut = words.length > 2 ? words.length - 1 : words.length, ly = y + r * 1.25 + 14;
+        ctx.fillText(words.slice(0, cut).join(" "), x, ly); if (cut < words.length) ctx.fillText(words.slice(cut).join(" "), x, ly + 14);
+        ctx.globalCompositeOperation = "lighter";
+      });
+      const local = E.core || E.blood || E.neck;
+      BODY.forEach((p, i) => { const [x, y] = P(p); ctx.fillStyle = local ? "rgba(150,165,215,.3)" : `rgba(${col(i)},${(.45 + .3 * Math.sin(t * 2 + i)).toFixed(2)})`; ctx.fillRect(x, y, 1.3, 1.3); });
+      if (E.core || E.blood) BONES.forEach((p, i) => { const [x, y] = P(p); if (E.blood && p[3] === 0) return; ctx.fillStyle = `rgba(${col(i)},${E.core ? .85 : (.35 + .55 * Math.max(0, Math.sin(t * 5 - Math.hypot(p[0], p[1] - .46) * 9))).toFixed(2)})`; ctx.fillRect(x, y, 1.5, 1.5); });
+      if (E.blood || E.neck) { const [x, y] = P(target), R = S * (E.neck ? .12 : .13) * (1 + .12 * Math.sin(t * 5)), g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${col(0)},.95)`); g.addColorStop(1, `rgba(${col(0)},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill(); }
+      ctx.globalCompositeOperation = "source-over";
     };
+    const frame = () => { raf = 0; t += .016; draw(); if (vis && !reduced) raf = requestAnimationFrame(frame); };
+    redraw.current = () => { if (!raf) draw(); };
     const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); });
-    io.observe(c); resize(); addEventListener("resize", resize);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener("resize", resize); };
+    const onSize = () => { resize(); draw(); };
+    io.observe(c); onSize(); addEventListener("resize", onSize);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); removeEventListener("resize", onSize); };
   }, []);
-  const m = MODES[n - 1];
-  return html`<div className="stringlab">
-    <span className="label">String lab · one string, many notes</span>
-    <canvas ref=${can} className="lab" role="img" aria-label=${`${kind === "open" ? "Open" : "Closed"} string vibrating in mode ${n}`}></canvas>
-    <div className="lab-ctl">
-      <div role="group" aria-label="String type">${["open", "closed"].map(k => html`<button key=${k} type="button" aria-pressed=${kind === k} onClick=${() => setKind(k)}>${k === "open" ? "Open string" : "Closed string"}</button>`)}</div>
-      <div role="group" aria-label="Vibration mode">${MODES.map(x => html`<button key=${x.n} type="button" aria-pressed=${n === x.n} aria-label=${"Mode " + x.n} onClick=${() => setN(x.n)}>${x.n}</button>`)}</div>
-    </div>
-    <p className="lab-text">${kind === "open" ? m.open : m.closed}</p>
-    <p className="lab-small">Open strings have two ends, which in string theory rest on surfaces called D-branes. Closed strings are loops. Superstring theory needs 10 dimensions (M-theory, 11), with the extra ones curled up too small to see. It remains a hypothesis: no experiment has tested it.</p>
+  const E = ELEMENTS[k], from = E.src.map(s => SOURCES[s][0]).join(" and ");
+  return html`<div className="stringlab stardust">
+    <span className="label">Stardust lab · which star made you?</span>
+    <canvas ref=${can} className="lab" role="img" aria-label=${`${E.n} in the human body came from: ${from}`}></canvas>
+    <div className="lab-ctl"><div role="group" aria-label="Element">${ELEMENTS.map((x, i) => html`<button key=${x.s} type="button" aria-pressed=${i === k} aria-label=${x.n} title=${x.n} onClick=${() => setK(i)}>${x.s}</button>`)}</div></div>
+    <div className="lab-text" aria-live="polite"><p className="el-h"><b>${E.n}</b><span>${E.amt}</span></p><p>${E.where} ${E.how}</p></div>
+    <p className="lab-small">Origins follow Jennifer Johnson’s periodic table of element origins and NASA’s Chandra X-ray Center. Amounts are for a typical adult.</p>
   </div>`;
 }
 
@@ -1181,9 +1198,9 @@ function startRibbons(canvas) {
     if (typeof w === "number") return [nmColor(w), w]; if (w === "red") return ["rgb(255,120,90)", 700]; if (w === "radio") return ["rgb(143,211,255)", 1400]; if (w === "broad") return ["rgb(190,200,255)", 380]; return ["rgb(241,238,230)", 0]; };
   function frame(now) {
     raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; if (!reduced) t += dt;
-    const mode = document.body.dataset.mode, want = mode === "interlude" || mode === "hero" ? 1 : 0; op += (want - op) * Math.min(1, dt * 3);
+    const mode = document.body.dataset.mode, you = !!SCENES[+document.body.dataset.ch || 0].lab, want = you ? .3 : mode === "interlude" || mode === "hero" ? 1 : 0; op += (want - op) * Math.min(1, dt * 3);
     ctx.clearRect(0, 0, W, H);
-    const wantB = mode === "interlude" ? 1 : mode === "hero" ? .8 : mode === "content" ? .4 : 0; opB += (wantB - opB) * Math.min(1, dt * 3);
+    const wantB = you ? 0 : mode === "interlude" ? 1 : mode === "hero" ? .8 : mode === "content" ? .4 : 0; opB += (wantB - opB) * Math.min(1, dt * 3);
     const dyS = scrollY - lastSY; lastSY = scrollY; vel = vel * .9 + Math.abs(dyS) * .1;
     if (op < .01 && opB < .01) return;
     const [c0, nm] = colorOf(), cv = c0.match(/\d+/g).map(Number), mixw = [241, 238, 230], col = `rgb(${cv.map((v, k) => Math.round(v * .45 + mixw[k] * .55)).join(",")})`;
