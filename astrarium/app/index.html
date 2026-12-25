@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-    <script type="module" crossorigin src="./assets/index-DM5Lgp6O.js"></script>
+    <script type="module" crossorigin src="./assets/index-XB3Ekp1_.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-P3_7Yxt7.css">
   </head>
   <body>
@@ -280,6 +280,7 @@
           <label class="check" title="Every Wolf–Rayet star with a distance in van der Hucht's catalogue (218): massive stripped stars about to explode, in white-blue"><input id="opt-real-wr" type="checkbox" checked /> Real Wolf–Rayet stars</label>
           <label class="check" title="Gaia DR4's 9,400 exoplanet candidates, found from the wobble of their stars, transits and radial velocities: planets green, brown dwarfs amber, heavier or unmeasured companions grey. Gaia's confirmed planets are named. Click one to see what Gaia measured, and Enter to visit it"><input id="opt-real-candidates" type="checkbox" checked /> Planet candidates (Gaia DR4)</label>
           <label class="check" title="Stars fast enough to leave the Galaxy (Brown et al. 2012), arrows showing their speed outwards, and S5-HVS1 traced back to the central black hole (Koposov et al. 2020)"><input id="opt-real-hvs" type="checkbox" checked /> Hypervelocity stars</label>
+          <label class="check" title="100 ribbons of stars torn from small galaxies and star clusters, on their measured tracks (galstreams, Mateu 2023). Fainter ones have a single distance for the whole stream. The individual stars are illustrative. 41 more known streams have no distance yet, so they aren't shown. Zoom out to see them"><input id="opt-real-streams" type="checkbox" checked /> Star streams</label>
           <h4>Gas, dust and star clusters</h4>
           <label class="check" title="HII regions (pink) and planetary nebulae (teal) with measured distances, from professional catalogues"><input id="opt-real-nebulae" type="checkbox" checked /> Real nebulae</label>
           <label class="check" title="Open clusters and moving groups from Gaia (Hunt & Reffert 2023, gold) and globular clusters (Harris, orange) at their measured distances"><input id="opt-real-clusters" type="checkbox" checked /> Real star clusters</label>
@@ -407,6 +408,14 @@
             <button id="btn-gw-hear" title="Hear this event's chirp, synthesized from its real masses as the detectors heard it">🔊 Hear the chirp</button>
             <label class="check small" title="Raise every frequency 4× so low chirps are audible on small speakers"><input id="gw-pitch" type="checkbox" /> 4× higher</label>
           </div>
+          <h4>Full moons and lunar eclipses</h4>
+          <div class="row">
+            <select id="moon-select" title="Coming full moons and lunar eclipses, worked out from the Moon's and Sun's positions (dates in UTC)"></select>
+          </div>
+          <div class="row buttons">
+            <button id="btn-moon-watch" title="Watch it in the Sky view, from your place there if the Moon is up">Watch</button>
+          </div>
+          <p class="muted small" id="moon-info"></p>
           <h4>Asteroid flybys</h4>
           <div class="row buttons">
             <select id="flyby-select" title="Upcoming asteroid close approaches to Earth (JPL)"><option value="">Loading flybys…</option></select>

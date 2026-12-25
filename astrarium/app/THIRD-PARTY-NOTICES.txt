@@ -576,6 +576,9 @@ SOFTWARE.
 - Solar eclipses: the list and reference values from NASA's Five Millennium Canon of Solar
   Eclipses (Espenak & Meeus, eclipse.gsfc.nasa.gov), with JPL Horizons apparent Sun and Moon
   positions (rebuild with `node scripts/build-eclipses.mjs`).
+- Lunar eclipse checks: NASA's Five Millennium Catalog of Lunar Eclipses (Espenak & Meeus,
+  eclipse.gsfc.nasa.gov) in `tests/fixtures/lunar-eclipses.json` (rebuild with
+  `node scripts/build-lunar-reference.mjs`).
 - Planetarium checks: JPL Horizons topocentric positions in `tests/fixtures/sky-reference.json`
   (rebuild with `node scripts/build-sky-reference.mjs`). The Moon's theory is from Meeus,
   *Astronomical Algorithms* (2nd ed., ch. 47).
@@ -634,6 +637,9 @@ SOFTWARE.
   model (Konietzka et al. 2024, Nature 628, 62; Harvard Dataverse doi:10.7910/DVN/F98QHY, CC0);
   and the Local Bubble's shell (Pelgrims et al. 2020, A&A 636, L17; doi:10.7910/DVN/RHPVNC, CC0).
   The 68 NANOGrav 15-year pulsars are from Agazie et al. 2023 (ApJL 951, L9, table 5).
+- Star streams (`node scripts/build-star-streams.mjs`): the galstreams library (Mateu 2023, MNRAS
+  520, 5225; github.com/cmateu/galstreams), Copyright (c) 2017 Cecilia Mateu, BSD 3-Clause licence
+  (its text is in `data/star-streams-LICENSE.txt`). It compiles the tracks from their discovery papers.
 - The sky in other wavelengths (`node scripts/build-sky-bands.mjs`): reprojected by the CDS hips2fits
   service (Fernique et al. 2015, A&A 578, A114) and NASA SkyView (HEASARC). The surveys:
   - 408 MHz: Haslam et al. 1982 (A&AS 47, 1), reprocessed by Remazeilles et al. 2015 (MNRAS 451,
