@@ -11,8 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
-    <script type="module" crossorigin src="./assets/index-0L8ulA6t.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-P3_7Yxt7.css">
+    <script type="module" crossorigin src="./assets/index-qKCeLGxE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQguKx1b.css">
   </head>
   <body>
     <div id="app">
@@ -24,6 +24,7 @@
       <header id="topbar">
         <button id="btn-menu" class="icon only-mobile" title="Show / hide panels" aria-label="Toggle panels">☰</button>
         <div class="brand"><span class="brand-app">Astrarium</span></div>
+        <button id="btn-explore" class="icon" title="Explore: pick something to see" aria-label="Explore"><span aria-hidden="true">🧭</span><span class="explore-word"> Explore</span></button>
         <button id="btn-search" class="icon" title="Search everything (/ or Ctrl+K)" aria-label="Search">🔍</button>
         <button id="btn-places" class="icon" title="Places (L): save this view, go back to it, or share it" aria-label="Places">📍</button>
         <button id="btn-photo" class="icon" title="Photo mode (P): hide the interface, frame and save a picture" aria-label="Photo mode">📷</button>
@@ -595,6 +596,7 @@
       </div>
       <div id="band-chip" class="band-chip hidden">
         <label title="See the Galaxy Map and the Universe in other kinds of light, from radio waves to gamma rays"><span aria-hidden="true">🌈</span> <select id="band-chip-select" aria-label="Wavelength"><option value="">Visible light</option></select></label>
+        <div id="galaxy-views" class="galaxy-views" data-view="galaxy" role="group" aria-label="What the map shows"></div>
         <p id="band-chip-note" class="hidden" title="Tap to hide"></p>
       </div>
 
@@ -623,6 +625,20 @@
           <input id="global-search" type="search" placeholder="Search a name, or a kind: pulsars, quasars, novae, black holes…" spellcheck="false" autocomplete="off" />
           <ul id="global-results" class="list"></ul>
           <p id="global-search-status" class="muted small"></p>
+        </div>
+      </div>
+
+      <div id="explore-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="explore-title">
+        <div class="explore-box">
+          <div class="places-head">
+            <h2 id="explore-title">Explore</h2>
+            <span class="explore-actions">
+              <button id="explore-tour">Take the tour</button>
+              <button id="explore-close" class="icon" title="Close (Esc)" aria-label="Close">✕</button>
+            </span>
+          </div>
+          <p class="muted" id="explore-intro">Real data from NASA, ESA and observatories around the world. Pick something and go straight there.</p>
+          <div id="explore-cards"></div>
         </div>
       </div>
 
