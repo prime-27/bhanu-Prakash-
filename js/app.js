@@ -263,7 +263,7 @@ function Nav({ active }) {
       <a href="labs/" className="astro" title="Labs: Deep Space, Physics and MSc labs, running in the browser">Labs</a>
       <a href="astrarium/" className="astro" title="Astrarium: a universe sandbox built on real data">Astrarium</a>
       <a href="quiz/" className="astro" title="Space Quiz: 240 astronomy questions, Easy to PhD">Quiz</a>
-      <a href="namemysky/" className="astro" title="NameMySky: names the stars in your own sky photo">NameMySky</a>
+      <a href="namemysky/" className="astro" title="NameMySky: see the real star names in your own photo">NameMySky</a>
       <a href="equations/" className="astro" title="Universe of Equations: 661 equations with live models, a solver and a 3D studio">Equations</a>
       <a href="#contact" className="cta">Contact</a>
     </nav></header>`;
@@ -370,7 +370,7 @@ function Projects() {
       <div className="feature-text">
         <span className="tags"><span className="dev">New · Sky tool</span></span>
         <h3>NameMySky</h3>
-        <p>Choose a photo or video of the night sky and it writes the star names on it, with Telugu, Hindi or Sanskrit names too. It runs on your device, so your photo is never uploaded.</p>
+        <p>See the real star names in your own photo. Choose a picture or video of the night sky and it names the stars, with Telugu, Hindi or Sanskrit names too. Your photo is never uploaded.</p>
         <span className="link">Name your sky →</span>
       </div>
     </a>
