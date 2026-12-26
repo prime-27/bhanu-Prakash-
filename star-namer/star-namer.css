@@ -1,0 +1,57 @@
+/* Star Namer page: the site's night palette and type (see css/styles.css and brand/tokens.json). */
+:root{
+  --void:#05070f;--night:#0a0e1d;--panel:#0f1427;--line:rgba(190,200,235,.16);
+  --star:#f1eee6;--star-2:#c9c9d6;--dim:#9aa1bb;--amber:#ffc27a;--ice:#8fd3ff;--nebula:#e0508a;--error:#ff9a8a;--good:#8fe3b4;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void) radial-gradient(1200px 600px at 80% -10%,rgba(143,211,255,.07),transparent 60%);color:var(--star-2);font:17px/1.65 var(--body);min-height:100vh}
+a{color:var(--amber)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--amber);outline-offset:3px}
+
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--gut);border-bottom:1px solid var(--line);font-size:15px;background:rgba(5,7,15,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar a{text-decoration:none;color:var(--star)}
+.bar .home{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:500;min-width:0}
+.bar .links{display:flex;gap:18px;font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.bar .links a{color:var(--star-2)}
+.bar .links a:hover{color:var(--amber)}
+
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--gut) 96px}
+.intro{padding:clamp(48px,9vh,96px) 0 8px}
+.eyebrow{font:500 11.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h1{font:500 clamp(44px,8vw,88px)/1 var(--display);letter-spacing:-.04em;color:var(--star);margin:0 0 18px}
+h2{font:500 clamp(22px,3vw,30px)/1.25 var(--display);letter-spacing:-.01em;color:var(--star);margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+.lede{font-size:clamp(17px,2vw,20px);line-height:1.55;color:#d8d7e2;max-width:60ch}
+.note{font:12px/1.5 var(--mono);color:var(--dim)}
+
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;border-radius:999px;border:1px solid var(--star);background:var(--star);color:var(--void);cursor:pointer}
+.wrap{max-width:1180px}
+.intro{padding:clamp(32px,6vh,64px) 0 22px}
+h1{font-size:clamp(40px,7vw,76px);margin-bottom:14px}
+
+/* The tool carries its own layout; these put it in the site's colours, type and pill buttons. */
+#tool .sn{--bg:transparent;--panel:#0f1427;--rule:rgba(190,200,235,.16);--ink:#f1eee6;--soft:#c9c9d6;--ember:#ffc27a;font-family:var(--body)}
+#tool .sn .wrap{max-width:none;padding:0}
+#tool .sn header{padding:0 0 16px}
+#tool .sn h1{display:none}
+#tool .sn h2{font-weight:500}
+#tool .sn .stage{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#tool .sn .side{padding:20px 0 0}
+#tool .sn button,#tool .sn .pick{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;border-color:var(--line)}
+#tool .sn .main{background:var(--amber);border-color:var(--amber);color:var(--void)}
+#tool .sn select,#tool .sn input[type=text],#tool .sn input[type=datetime-local],#tool .sn .edit{border-radius:4px}
+#tool .sn :focus-visible,#tool .sn .pick:focus-within{outline:1.5px solid var(--amber);outline-offset:3px}
+@media(min-width:860px){#tool .sn .side{padding:0}}
+
+.how{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.how ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:20px 0 0;font-size:15.5px;line-height:1.55}
+.how b{display:block;color:var(--star);font-weight:600;margin-bottom:4px}
+footer{padding:28px var(--gut);border-top:1px solid var(--line);text-align:center;font-size:15px}
+@media(max-width:760px){.how ul{grid-template-columns:1fr}}
+@media(max-width:420px){.bar .links{gap:12px;font-size:11px;letter-spacing:.06em}}
