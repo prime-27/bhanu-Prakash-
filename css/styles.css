@@ -225,7 +225,7 @@ footer .inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .projects,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* The full menu (with Labs, Astrarium, Quiz, Star Namer and Equations) needs about 1,420 px beside the name: collapse it below 1,430. */
+/* The full menu (with Labs, Astrarium, Quiz, Asterism and Equations) needs about 1,420 px beside the name: collapse it below 1,430. */
 @media (max-width:1430px){
   .navs{display:none;position:absolute;top:var(--navh);right:var(--gut-r);flex-direction:column;background:var(--night);border:1px solid var(--line);border-radius:var(--radius-lg);padding:8px;min-width:200px}
   .navs.open{display:flex}

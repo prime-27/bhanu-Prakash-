@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070f">
+  <title>Asterism: name the stars in your own sky photo | Bhanu Prakash</title>
+  <meta name="description" content="Choose a photo or video of the night sky and Asterism writes the star names on it, in English with Telugu, Hindi or Sanskrit. It also marks planets, nebulae and constellations. Free, and your photo stays on your device.">
+  <link rel="canonical" href="https://bhanuastro.in/asterism/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Bhanu Prakash">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bhanu Prakash">
+  <meta property="og:title" content="Asterism: name the stars in your own sky photo">
+  <meta property="og:description" content="Choose a photo or video of the night sky and see the names of its stars, planets and nebulae. Free, and your photo stays on your device.">
+  <meta property="og:url" content="https://bhanuastro.in/asterism/">
+  <meta property="og:image" content="https://bhanuastro.in/asterism/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orion rising, with its stars named by Asterism">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="asterism.css?v=202612262000">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Asterism","url":"https://bhanuastro.in/asterism/","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","description":"Names the stars, planets, nebulae and constellations in a photo or video of the night sky, on the visitor's own device.","image":"https://bhanuastro.in/asterism/img/og.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Bhanu Prakash","url":"https://bhanuastro.in/"}}</script>
+</head>
+<body>
+  <header class="bar">
+    <a href="../" class="home"><img src="../assets/app-icon.svg" alt="" width="28" height="28"> <span>Bhanu Prakash</span></a>
+    <nav class="links" aria-label="Site"><a href="../labs/">Labs</a><a href="../astrarium/">Astrarium</a></nav>
+  </header>
+
+  <main class="wrap">
+    <header class="intro">
+      <p class="eyebrow">Sky tool · Your own photo</p>
+      <h1>Asterism</h1>
+      <p class="lede">An asterism is a pattern of stars you can recognise. Choose a photo or video of the night sky, and this tool finds the pattern and names its stars, planets and nebulae. Your picture stays on your device.</p>
+    </header>
+    <div id="tool"><p class="note">Loading Asterism…</p><noscript><p class="note">Asterism needs JavaScript turned on.</p></noscript></div>
+
+    <section class="how">
+      <h2>Getting a good match</h2>
+      <ul>
+        <li><b>Use the original file.</b> A phone or normal lens photo with at least six clear stars works best. Telescope close-ups usually show too few.</li>
+        <li><b>Add the time and place.</b> Fill these in if the photo doesn’t carry them. The nearest city is enough, and it lets the Moon and planets be named.</li>
+        <li><b>No match?</b> Name two bright stars yourself and it finds the rest.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><a href="../">← Back to the universe</a> · © 2026 Bhanu Prakash · Star data from <a href="LICENSE-star-data.txt">d3-celestial</a> · <a href="../legal/">Legal &amp; privacy</a></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script type="module">
+    import Asterism from './asterism.js?v=202612262000';
+    ReactDOM.createRoot(document.getElementById('tool')).render(React.createElement(Asterism, { marks: [['bhanuastro.in', 'Named with bhanuastro.in']] }));
+  </script>
+</body>
+</html>

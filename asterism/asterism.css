@@ -1,4 +1,4 @@
-/* Star Namer page: the site's night palette and type (see css/styles.css and brand/tokens.json). */
+/* Asterism page: the site's night palette and type (see css/styles.css and brand/tokens.json). */
 :root{
   --void:#05070f;--night:#0a0e1d;--panel:#0f1427;--line:rgba(190,200,235,.16);
   --star:#f1eee6;--star-2:#c9c9d6;--dim:#9aa1bb;--amber:#ffc27a;--ice:#8fd3ff;--nebula:#e0508a;--error:#ff9a8a;--good:#8fe3b4;

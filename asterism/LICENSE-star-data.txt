@@ -1,4 +1,4 @@
-Star Namer uses star positions, magnitudes, names and constellation lines from d3-celestial
+Asterism uses star positions, magnitudes, names and constellation lines from d3-celestial
 (https://github.com/ofrohn/d3-celestial), under this licence:
 
 Copyright (c) 2015, Olaf Frohn
