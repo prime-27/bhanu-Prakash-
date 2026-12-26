@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070f">
+  <title>Astrarium user guide | Bhanu Prakash</title>
+  <meta name="description" content="The Astrarium user guide: getting started, the four views, things to try, the real data inside, what the simulation does, every tool and control, accuracy, troubleshooting and credits.">
+  <link rel="canonical" href="https://bhanuastro.in/astrarium/docs/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Bhanu Prakash">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bhanu Prakash">
+  <meta property="og:title" content="Astrarium user guide">
+  <meta property="og:description" content="How to use Astrarium, the universe sandbox built on real astronomical data.">
+  <meta property="og:url" content="https://bhanuastro.in/astrarium/docs/">
+  <meta property="og:image" content="https://bhanuastro.in/astrarium/img/og.jpg">
+  <link rel="icon" href="../../assets/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="docs.css?v=202612261200">
+</head>
+<body>
+<header class="bar">
+  <a href="../" class="home"><img src="../../assets/app-icon.svg" alt="" width="28" height="28"> <span>Astrarium</span></a>
+  <nav class="bar-links">
+    <a href="Astrarium-User-Guide.pdf" download>PDF</a>
+    <a class="go" href="../app/" target="_blank" rel="noopener">Launch Astrarium ↗</a>
+  </nav>
+</header>
+
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-in">
+    <p class="eyebrow">User guide</p>
+    <h1>Astrarium</h1>
+    <p class="lede">A universe sandbox built on real astronomical data. Fly from the edge of the observable universe down to a single planet, then experiment with the laws that shape it.</p>
+    <p class="cover-meta">Bhanu Prakash · December 2026 · <span class="url">bhanuastro.in/astrarium</span></p>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol>
+    <li><a href="#about">About Astrarium</a></li>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#screen">The screen</a></li>
+    <li><a href="#views">The four views</a></li>
+    <li><a href="#try">Things to try</a></li>
+    <li><a href="#data">The real universe inside</a></li>
+    <li><a href="#sim">What the simulation does</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#controls">Controls</a></li>
+    <li><a href="#settings">Settings and performance</a></li>
+    <li><a href="#accuracy">How accurate it is</a></li>
+    <li><a href="#help">Troubleshooting and questions</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#credits">Credits</a></li>
+    <li><a href="#legal">Copyright and privacy</a></li>
+  </ol>
+  <a class="toc-pdf" href="Astrarium-User-Guide.pdf" download>Download as PDF</a>
+</nav>
+
+<main class="doc">
+
+<section id="about" class="chapter">
+  <p class="num">1</p>
+  <h2>About Astrarium</h2>
+  <p class="intro">A place to explore the real universe, and to play with the laws that shape it.</p>
+  <p>Planetarium programs show the sky accurately but don't let you change it. Space sandboxes let you smash planets together but are loose about what is real. Astrarium does both. Planets, stars, nebulae, pulsars, black holes and galaxies sit where astronomers have measured them, and a physics simulation lets you push them, break them and rewind.</p>
+  <p>It is organised as four views, one inside the other. You can zoom smoothly from one to the next.</p>
+  <div class="grid2">
+    <figure><img src="../img/universe.jpg" alt="The Universe view: galaxies of the cosmic web" loading="lazy"><figcaption><strong>Universe.</strong> Real galaxies at their measured distances, the cosmic web, quasars, galaxy clusters and the cosmic microwave background.</figcaption></figure>
+    <figure><img src="../img/galaxy.jpg" alt="The Galaxy Map: the Milky Way" loading="lazy"><figcaption><strong>Galaxy Map.</strong> The Milky Way built on its real structure, with real stars, clusters, nebulae, pulsars and black holes.</figcaption></figure>
+    <figure><img src="../img/solar.jpg" alt="The Sandbox: the real Solar System" loading="lazy"><figcaption><strong>Sandbox.</strong> A live gravity simulation: the real Solar System on any date, exoplanet systems, black holes, colliding galaxies, or anything you build.</figcaption></figure>
+    <figure><img src="../img/sky.jpg" alt="The Sky view: the night sky from Earth" loading="lazy"><figcaption><strong>Sky.</strong> A planetarium: the real sky from anywhere on Earth at any time, in visible light or ten other kinds of light.</figcaption></figure>
+  </div>
+  <h3>Key facts</h3>
+  <table class="facts">
+    <tr><th>Where</th><td>In any modern web browser at <a href="../app/" target="_blank" rel="noopener">bhanuastro.in/astrarium/app</a>, on computers, phones and tablets. A Windows app is coming soon.</td></tr>
+    <tr><th>Cost</th><td>Free for personal, educational and non-commercial use. No account and no installation.</td></tr>
+    <tr><th>What's inside</th><td>About 58,000 real objects you can search for and fly to, from more than 50 datasets by NASA, ESA, the James Webb, Hubble, Gaia, Euclid and Roman telescopes, ground-based observatories and professional catalogues.</td></tr>
+    <tr><th>Languages</th><td>English.</td></tr>
+  </table>
+</section>
+
+<section id="start" class="chapter">
+  <p class="num">2</p>
+  <h2>Getting started</h2>
+  <h3>In a browser</h3>
+  <p>Open <a href="../app/" target="_blank" rel="noopener"><strong>bhanuastro.in/astrarium/app</strong></a>. There is nothing to install. A recent Chrome, Edge, Firefox or Safari works; Chrome and Edge are the fastest. The first visit downloads about 20&nbsp;MB of real data, which the browser then keeps, and more is fetched as you fly to new places.</p>
+  <h3>On phones and tablets</h3>
+  <p>Open the same address. Astrarium starts with lighter graphics so it stays smooth. The panel rail becomes a tab bar at the bottom, panels open as sheets, and you pinch to zoom. In the Sky view you can hold the phone up to the sky and see what is there (<a href="#tools">Tools</a>).</p>
+  <h3>On Windows</h3>
+  <p>A Windows app is coming soon. It is the same program, with extras: it uses the laptop's dedicated graphics chip and starts at the highest quality, spreads the physics over all your processor cores, keeps running at full speed in the background, works offline, and includes its own server, so the gallery and multiplayer work with no setup.</p>
+  <h3>Your first five minutes</h3>
+  <ol class="steps">
+    <li>Astrarium opens on the <strong>Solar System today</strong>, in the <strong>Sandbox</strong> view. Drag to turn the view and scroll to zoom.</li>
+    <li>Click a planet to select it: its facts appear on the right. Double-click to follow it.</li>
+    <li>Press <kbd>Space</kbd> to pause, and use the speed slider at the bottom to run time faster.</li>
+    <li>Click <strong>Galaxy Map</strong> at the top. You are looking at the Milky Way; "You are here" marks the Sun. Scroll out, click a star and press <kbd>Enter</kbd> to visit it.</li>
+    <li>Keep scrolling out of the galaxy to reach the <strong>Universe</strong> view: thousands of real galaxies.</li>
+    <li>Open <strong>🧭 Explore</strong> (top left) for picture cards that go straight to something worth seeing, or press <kbd>?</kbd> for the built-in tutorial.</li>
+  </ol>
+  <h3>What you need</h3>
+  <p>A device that supports WebGL&nbsp;2, which is almost any computer or phone from the last ten years. A dedicated graphics card helps with the largest scenes. A recent Chrome or Edge unlocks the GPU mega-sim of up to 32,000 bodies, and a VR headset unlocks virtual reality.</p>
+</section>
+
+<section id="screen" class="chapter">
+  <p class="num">3</p>
+  <h2>The screen</h2>
+  <dl class="defs">
+    <dt>Top bar</dt>
+    <dd>On the left: 🧭 Explore, 🔍 search, 📍 Places and 📷 photo mode. In the middle: the four views, <strong>Universe</strong>, <strong>Galaxy Map</strong>, <strong>Sandbox</strong> and <strong>Sky</strong>. On the right: 🥽 VR (only when a headset is connected) and the <strong>⋯ menu</strong>, with lessons, challenges, the live graph, multiplayer, the gallery, the scripting console, sound and the tutorial.</dd>
+    <dt>Icon rail (left)</dt>
+    <dd>Each view's panel is split into panes; click an icon to open one. Click the open pane's icon again to hide the panel and use the whole screen. In the Sandbox the panes are Scenes, Create, Real data, Events, Physics, Display, Save &amp; share and Settings.</dd>
+    <dt>Dock (bottom, Sandbox)</dt>
+    <dd>Rewind, play and fast-forward; the clock; the speed slider; record and undo; the <strong>Select</strong>, <strong>Add</strong> and <strong>Nudge</strong> tools; and switches for trails, orbits, labels and habitable zones. On phones, the ⋯ at the end of the bar opens the rest.</dd>
+    <dt>Inspector (right)</dt>
+    <dd>The selected object's facts and actions. ✕ closes it.</dd>
+    <dt>Layers (🧩, on both maps)</dt>
+    <dd>Every survey and catalogue as a checkbox, grouped by kind, with <strong>All on</strong> and <strong>All off</strong>. The Galaxy Map opens with the highlights (real stars and nebulae); buttons on the map show star streams, gas and clusters, dead stars, or everything. Your choices are remembered, and searching for something in a hidden layer shows that layer.</dd>
+  </dl>
+  <p>Labels on the maps never pile up: where they would overlap, the important ones stay and the rest fade until you zoom in. Cards marked "Simulation" in Explore are not real events.</p>
+</section>
+
+<section id="views" class="chapter">
+  <p class="num">4</p>
+  <h2>The four views</h2>
+
+  <h3>Universe</h3>
+  <p>The largest scale: the Milky Way's neighbourhood out to the edge of the observable universe.</p>
+  <ul>
+    <li><strong>The Local Volume:</strong> 869 real galaxies out to 85 million light-years, each at its measured distance, size and tilt, and 647 bright galaxies beyond it, such as M87 and the Sombrero.</li>
+    <li><strong>The cosmic web:</strong> 38,000 galaxies from the 2MASS Redshift Survey, with the famous clusters labelled (Virgo, Fornax, Coma, the Great Attractor…), and 400,000 galaxies and quasars from DESI reaching back billions of years.</li>
+    <li><strong>Laniakea, our home supercluster:</strong> about 520 million light-years across. The lines are flows: the directions galaxies move as gravity pulls them, from real measurements. The faint golden skin is Laniakea's boundary, where the flows divide.</li>
+    <li><strong>Webb's deep fields:</strong> 19,000 galaxies whose distances the James Webb Space Telescope measured, out to the most distant galaxy known, and Webb's "little red dots".</li>
+    <li><strong>Galaxy clusters</strong> found by Planck and eROSITA, <strong>quasars, Seyfert galaxies and blazars</strong>, giant radio galaxies, gamma-ray and fast radio bursts.</li>
+    <li><strong>Radio lobes:</strong> the giant lobes of 38 radio galaxies (Cygnus A, Centaurus A, M87…) as real radio-survey pictures at their true size.</li>
+    <li><strong>The cosmic microwave background</strong> on a sphere 45 billion light-years away. Zoom all the way out to see the whole observable universe from outside.</li>
+  </ul>
+  <p><strong>Famous galaxies in 3D.</strong> Twenty-five well-known galaxies (Andromeda, the Whirlpool, the Sombrero, Centaurus A and others) are drawn from real observatory photographs. Fly up to one and it becomes about a million points of light, each with the colour of its pixel, laid in the galaxy's disc at its measured tilt. From Earth's side you see the photograph; fly round and you see the disc in 3D. Pictures from the Euclid and Roman space telescopes are laid in at their galaxies too.</p>
+  <p>Click a galaxy for its facts. <strong>Visit galaxy</strong> flies into it. Galaxies with an active nucleus have <strong>Visit the nucleus</strong>: a to-scale model of the black hole, its disc, the clouds around it, the dusty torus and the jets.</p>
+
+  <h3>Galaxy Map</h3>
+  <p>The Milky Way, built on its real structure: the Sun 26,700 light-years from the centre, four spiral arms, the bar and the black hole Sgr&nbsp;A*. On top of it sits real data:</p>
+  <ul>
+    <li><strong>61,000 real stars</strong> around the Sun from ESA's Gaia satellite, and <strong>7,193 star clusters</strong>, the biggest drawn as balls of stars at their measured sizes;</li>
+    <li><strong>5,676 nebulae</strong>, drawn as glowing clouds at their real size, with real photographs for the bright ones (<a href="#nebulae">below</a>);</li>
+    <li><strong>3,632 pulsars</strong>, black holes (including all 26 that Gaia found from the wobble of their companion stars), X-ray binaries, Wolf–Rayet stars, novae, cataclysmic variables, Cepheids and masers;</li>
+    <li><strong>9,413 stars with planet or brown-dwarf candidates</strong> from Gaia;</li>
+    <li>100 star streams arching over the disc, the Local Bubble around the Sun, the Radcliffe Wave, hypervelocity stars, and the giant Fermi and eROSITA bubbles above and below the centre.</li>
+  </ul>
+  <p>Click anything to select it, double-click (or click its name) to fly there, and zoom in or press <kbd>Enter</kbd> to open it in the Sandbox. The 30,000 imagined star systems elsewhere in the galaxy can be visited too; each is the same every time.</p>
+  <figure class="wide" id="nebulae"><img src="../img/orion.jpg" alt="The Orion Nebula as a 3D cloud" loading="lazy"><figcaption>The Orion Nebula, drawn in 3D from its real photograph, 1,344 light-years away.</figcaption></figure>
+  <p><strong>Nebulae up close.</strong> Fly to a photographed nebula and it becomes a cloud of over a million glowing points, each with the colour of its pixel in the photograph. Seen from Earth's side the cloud is the photograph; from anywhere else it has depth and you can fly between the points. The best-known nebulae use observatory photographs from Hubble, Webb, ESO's telescopes and NOIRLab. A photograph can't show depth, so the depth is modelled for each kind of nebula, except for <strong>Cassiopeia A</strong>, which has its true 3D shape, measured from the motions of its debris. Other nebulae become glowing 3D volumes.</p>
+  <p><strong>The Webb flight</strong> (Galaxy pane, or search "Webb flight") is one unbroken flight through five nebulae Webb photographed: the Crab Nebula, Cassiopeia A, Lynds 483, the Red Spider Nebula and the Exposed Cranium, with a name card at each. "⏺ Record it" saves it as a video. <kbd>Esc</kbd> stops it.</p>
+
+  <h3>Sandbox</h3>
+  <p>Where the physics happens: a live simulation of whatever you have loaded, from planets around a star to colliding galaxies. You can add, push and delete bodies, change time, and watch what gravity does.</p>
+  <ul>
+    <li><strong>Scenes:</strong> the built-in scenarios, and the Solar System on any date from 3000&nbsp;BC to 3000&nbsp;AD.</li>
+    <li><strong>Real data:</strong> exoplanet systems, the nearby stars, Rubin's new asteroids and Halley's return in 2061.</li>
+    <li><strong>Events:</strong> gravitational-wave mergers, asteroid flybys, Voyager's encounters, interstellar visitors, full moons and lunar eclipses.</li>
+    <li><strong>Create:</strong> add bodies, describe a scene in words, launch a spaceship or run the GPU mega-sim.</li>
+  </ul>
+
+  <h3>Sky</h3>
+  <p>The real sky from anywhere on Earth at any date: the Sun, the Moon with its phase, the planets, 8,900 stars, clusters and nebulae, with twilight colours. Pick a city, type a latitude and longitude, or use your location, then run time.</p>
+  <ul>
+    <li><strong>Eclipses:</strong> the 18 solar eclipses of 2024–2035. Press <strong>Watch</strong> to stand in the path of totality; a world map shows the path and the moving shadow.</li>
+    <li><strong>Other kinds of light:</strong> the Wavelength menu shows the whole sky in radio, the 21&nbsp;cm line of hydrogen, microwaves, infrared, hydrogen-alpha, ultraviolet, X-rays and gamma rays, each from a real all-sky survey. The Galaxy Map and Universe have the same choice (the 🌈 switch).</li>
+    <li><strong>What's new:</strong> 🔭 lists the last three nights of new supernovae and other changes spotted by the Vera C. Rubin Observatory, ringed on the sky (needs an internet connection).</li>
+    <li><strong>Telescope pictures in the sky:</strong> Roman's first pictures and the named nebulae's photographs, pinned at their true size and angle.</li>
+  </ul>
+</section>
+
+<section id="try" class="chapter">
+  <p class="num">5</p>
+  <h2>Things to try</h2>
+  <p class="intro">Each takes a minute or two. Use 🔍 search to find the names.</p>
+  <div class="grid3">
+    <figure><img src="../img/saturn.jpg" alt="Saturn and its rings" loading="lazy"><figcaption>Saturn's rings: 6,000 particles at the radii NASA measured.</figcaption></figure>
+    <figure><img src="../img/blackhole.jpg" alt="A black hole bending the light of its disc" loading="lazy"><figcaption>A black hole bends the light of its own disc.</figcaption></figure>
+    <figure><img src="../img/impact.jpg" alt="A giant impact" loading="lazy"><figcaption>Giant Impact: a Mars-sized body hits the young Earth.</figcaption></figure>
+  </div>
+  <h3>In the Solar System</h3>
+  <ul>
+    <li><strong>Pick 1989</strong> in the date box (Scenes pane) and press Solar System to find Voyager&nbsp;2 at Neptune, or 2015 for New Horizons at Pluto.</li>
+    <li><strong>Watch Apophis</strong> pass inside the ring of geostationary satellites on 13 April 2029 (Events → Watch flyby).</li>
+    <li><strong>Ride with Voyager</strong> past Jupiter, Saturn, Uranus and Neptune (Events → Fly with Voyager).</li>
+    <li><strong>Land on Mars</strong> (select Mars → 🛬 Land) and watch the Sun set in a butterscotch sky; stand on the Moon under a black sky.</li>
+    <li><strong>Launch something at a planet:</strong> select Earth and open <em>Launch something at Earth</em>. Choose a real-size asteroid, a comet or even a black hole, its speed and its aim; the forecast gives the impact energy in megatons.</li>
+    <li><strong>Fly a spaceship</strong> to Mars (select Earth, then Create → 🚀 Fly a spaceship, and set the autopilot).</li>
+    <li><strong>Turn on Real sizes</strong> (Physics pane) to see how empty the Solar System really is, then zoom out to the heliopause and the Oort cloud.</li>
+    <li><strong>Watch an interstellar visitor:</strong> ʻOumuamua, comet Borisov or 3I/ATLAS fall in from another star and leave for good.</li>
+  </ul>
+  <h3>Break things</h3>
+  <ul>
+    <li><strong>Ring Maker:</strong> a moon strays inside the Roche limit and is torn into a ring.</li>
+    <li><strong>Rogue Star Flyby:</strong> a passing star scatters the planets.</li>
+    <li><strong>The Sun's Future:</strong> the Sun swells into a red giant and becomes a white dwarf.</li>
+    <li><strong>Supernova Zoo:</strong> six stars explode in six different ways. Select any star and drag its metallicity slider to see how it will die.</li>
+    <li><strong>Milky Way meets Andromeda:</strong> the coming collision, about 4 billion years from now.</li>
+  </ul>
+  <h3>Stars and their remains</h3>
+  <ul>
+    <li><strong>A pulsar:</strong> search "Crab pulsar", visit it, and press 🔊 to hear it spin 30 times a second.</li>
+    <li><strong>A black hole:</strong> search "Gaia BH1", one of the nearest known, or "Cygnus X-1", which feeds on its companion's wind. Its panel also shows the real photographs of M87* and Sgr&nbsp;A*.</li>
+    <li><strong>A dwarf nova:</strong> search "SS Cyg", speed time up to about a day a second and watch the disc flare. Open the live graph (📈) and choose Brightness to see the light curve.</li>
+    <li><strong>A gravitational-wave event:</strong> Events → GW150914 → Replay merger, then 🔊 Hear the chirp.</li>
+    <li><strong>Sgr A* and the S-stars:</strong> follow the star S2 through its closest pass to our galaxy's black hole.</li>
+  </ul>
+  <h3>The galaxy and beyond</h3>
+  <ul>
+    <li><strong>Fly into the Orion Nebula</strong>, or search "Pillars of Creation" to fly right up to the pillars in Webb's photograph.</li>
+    <li><strong>Travel to Alpha Centauri at 99% of light speed</strong> (the 🚀 bar on the Galaxy Map): 4.41 years pass on Earth, 0.62 on board, and the sky ahead turns blue.</li>
+    <li><strong>Slide back in time</strong> (Universe view, ⏳ History pane) and watch the map shrink with the universe, from the afterglow of the Big Bang to today.</li>
+    <li><strong>The Boötes Void:</strong> a bubble 300 million light-years across with almost nothing in it.</li>
+    <li><strong>Dark matter:</strong> search "Bullet Cluster", where the dark matter went straight through a collision while the hot gas piled up in the middle.</li>
+    <li><strong>The edge of everything:</strong> in the Universe view, keep zooming out past the microwave background.</li>
+  </ul>
+  <h3>Learn and play</h3>
+  <ul>
+    <li><strong>Lessons</strong> (⋯ → 📚): Kepler's laws, escape velocity, resonance, tides, Lagrange points, gravity assists, the habitable zone and Einstein's gravity. Each checks your answer.</li>
+    <li><strong>Challenges</strong> (⋯ → 🏆): with a limited number of nudges, save the Earth, park in a Trojan point or feed a black hole. Fewer, smaller nudges earn more stars.</li>
+    <li><strong>Daily puzzle:</strong> the same comet-hits-planet puzzle for everyone each day, with a result line to share.</li>
+  </ul>
+</section>
+
+<section id="data" class="chapter">
+  <p class="num">6</p>
+  <h2>The real universe inside</h2>
+  <table class="data">
+    <thead><tr><th>What</th><th>How many</th><th>Where</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Planets, moons, dwarf planets, comets</td><td>all major bodies; every known moon (460)</td><td>Sandbox</td><td>NASA/JPL Horizons</td></tr>
+      <tr><td>Asteroids, Trojans, Kuiper belt objects</td><td>4,000 brightest; 24,790 found by Rubin</td><td>Sandbox</td><td>JPL Small-Body Database</td></tr>
+      <tr><td>Spacecraft on their real paths</td><td>17 missions</td><td>Sandbox, on their dates</td><td>JPL Horizons</td></tr>
+      <tr><td>Exoplanet systems</td><td>4,847 systems, 6,451 planets</td><td>Real data pane; Galaxy Map</td><td>NASA Exoplanet Archive</td></tr>
+      <tr><td>Stars near the Sun</td><td>61,000 bright; 45,500 within 326 light-years</td><td>Galaxy Map; Sandbox</td><td>ESA Gaia, HYG</td></tr>
+      <tr><td>Planet and brown-dwarf candidates</td><td>9,413 stars</td><td>Galaxy Map</td><td>ESA Gaia</td></tr>
+      <tr><td>Star clusters</td><td>7,193</td><td>Galaxy Map, Sky</td><td>Hunt &amp; Reffert 2023; Harris</td></tr>
+      <tr><td>Nebulae</td><td>5,676</td><td>Galaxy Map, Sky</td><td>professional catalogues; sky-survey and observatory photographs</td></tr>
+      <tr><td>Pulsars</td><td>3,632</td><td>Galaxy Map</td><td>ATNF Pulsar Catalogue</td></tr>
+      <tr><td>Black holes, X-ray binaries, Wolf–Rayet stars, novae, cataclysmic variables, Cepheids, masers</td><td>thousands</td><td>Galaxy Map</td><td>catalogues and discovery papers</td></tr>
+      <tr><td>Gravitational-wave events</td><td>about 280</td><td>Events pane</td><td>LIGO/Virgo/KAGRA</td></tr>
+      <tr><td>Galaxies</td><td>869 nearby; 38,000 in the cosmic web; 400,000 from DESI; 19,000 from Webb</td><td>Universe</td><td>Karachentsev et al.; 2MASS Redshift Survey; DESI; JWST</td></tr>
+      <tr><td>Galaxy clusters, quasars, blazars, radio galaxies</td><td>thousands</td><td>Universe</td><td>Planck, eROSITA, Fermi, LOFAR and others</td></tr>
+      <tr><td>Cosmic microwave background</td><td>the whole sky</td><td>Universe</td><td>NASA WMAP</td></tr>
+      <tr><td>Surface maps</td><td>20 worlds; real terrain on 7</td><td>Sandbox</td><td>NASA and USGS mission maps</td></tr>
+      <tr><td>Night sky</td><td>8,920 naked-eye stars</td><td>Sandbox, Sky</td><td>HYG</td></tr>
+      <tr><td>Solar eclipses</td><td>18 (2024–2035)</td><td>Sky</td><td>JPL Horizons, compared with NASA</td></tr>
+    </tbody>
+  </table>
+  <p>When a value has not been measured for an object, Astrarium uses a typical one, and the panel or scene description says so ("Not measured, so typical values are shown for…").</p>
+</section>
+
+<section id="sim" class="chapter">
+  <p class="num">7</p>
+  <h2>What the simulation does</h2>
+  <div class="grid3">
+    <figure><img src="../img/sscyg.jpg" alt="SS Cygni in outburst" loading="lazy"><figcaption>SS Cygni: gas streams from the orange star into a disc around a white dwarf.</figcaption></figure>
+    <figure><img src="../img/milkomeda.jpg" alt="The Milky Way and Andromeda merging" loading="lazy"><figcaption>The Milky Way and Andromeda merge into "Milkomeda".</figcaption></figure>
+    <figure><img src="../img/maser.jpg" alt="NGC 4258's warped disc" loading="lazy"><figcaption>NGC 4258's warped disc, mapped by water masers.</figcaption></figure>
+  </div>
+  <dl class="defs">
+    <dt>Gravity</dt>
+    <dd>Every body pulls on every other. Large scenes group distant bodies so tens of thousands stay fast. Asteroids, debris and gas feel gravity but don't pull back.</dd>
+    <dt>Sizes</dt>
+    <dd>Bodies are normally drawn bigger than life so you can see them. Tick <strong>Real sizes</strong> for true radii; collisions then happen only at real contact.</dd>
+    <dt>Collisions and tides</dt>
+    <dd>Slow impacts merge; fast rocky impacts shatter into fragments. A body that comes inside another's Roche limit is torn apart by tides.</dd>
+    <dt>Relativity</dt>
+    <dd>Orbits precess as Einstein predicts, spinning black holes drag orbits around, and tight pairs lose energy to gravitational waves, spiral in and merge. A slider lowers the speed of light so the effects show in seconds.</dd>
+    <dt>Stars live and die</dt>
+    <dd>Stars age, swell into giants and end as white dwarfs, neutron stars or black holes. Supernovae follow the star's mass and metallicity, with real light curves and expanding layered debris.</dd>
+    <dt>Black holes</dt>
+    <dd>Each has a spin that changes its horizon, its disc and the shape of its shadow. With lensing on, the disc is drawn by following its light around the hole.</dd>
+    <dt>Neutron stars</dt>
+    <dd>Gravity bends their light so most of the surface shows at once, the magnetic poles glow, and radio beams sweep round at the pulsar's real spin rate. 🔊 plays the pulses as sound.</dd>
+    <dt>Close binaries</dt>
+    <dd>Donor stars fill their Roche lobes and gas streams into a disc or along magnetic field lines; supergiants and Be stars feed their companions with winds and discs; dwarf novae flare, novae replay their eruptions, and eclipsing systems dip once an orbit.</dd>
+    <dt>Planets</dt>
+    <dd>Real atmospheres scatter light (blue skies, butterscotch Mars, Venus's yellow veil), auroras glow around the magnetic poles, city lights shine on Earth's night side, ringed planets shade their rings, and the Planet Formation scene grows planets from a disc of embryos.</dd>
+    <dt>Stars up close</dt>
+    <dd>Cool stars are covered in slowly changing convection cells, Sun-like stars have sunspots, discs darken towards their edges, and a faint corona surrounds them.</dd>
+  </dl>
+</section>
+
+<section id="tools" class="chapter">
+  <p class="num">8</p>
+  <h2>Tools</h2>
+  <dl class="defs">
+    <dt>Search (🔍, <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>)</dt>
+    <dd>Searches about 58,000 objects at once: stars, nebulae, clusters, galaxies, pulsars, exoplanets, moons, scenarios, lessons and eclipses. Catalogue names work ("m42", "ngc 7293"), so do kinds of object ("pulsars", "black holes", "novae"), and small typos are forgiven.</dd>
+    <dt>Places (📍 or <kbd>L</kbd>)</dt>
+    <dd>Save the current view and come back later. Places can be renamed, deleted, or copied as a link that opens the same view for anyone.</dd>
+    <dt>Photo mode (📷 or <kbd>P</kbd>)</dt>
+    <dd>Hides the interface, adds sliders for exposure, contrast, colour and field of view, and saves a picture at up to four times the screen's resolution.</dd>
+    <dt>Live graph (📈 or <kbd>G</kbd>)</dt>
+    <dd>Plots distance, speed, eccentricity, the direction of closest approach, total energy or (for close binaries) brightness as the simulation runs. <strong>Pin run</strong> keeps a curve to compare with the next.</dd>
+    <dt>Replays and video</dt>
+    <dd>● records; you can then scrub, change speed, and save or open replay files. 🎥 records the screen as a video.</dd>
+    <dt>Save, share and embed</dt>
+    <dd>Any scene compresses into a link anyone can open. <strong>Embed</strong> gives a snippet that puts the scene, with a minimal interface, into a web page or course page.</dd>
+    <dt>Scripting console (<kbd>`</kbd>)</dt>
+    <dd>Write JavaScript to add bodies, push them, run code every frame or invent your own force laws. Save scripts as plugins that load with the app. <strong>API help</strong> lists everything.</dd>
+    <dt>Travel</dt>
+    <dd>On the Galaxy Map and Universe, the 🚀 bar sets a speed from walking pace to faster than light. Near light speed the sky shows aberration and Doppler colours, and two clocks show Earth time and your time on board.</dd>
+    <dt>Spaceship</dt>
+    <dd>🚀 Fly a spaceship (Create pane) puts a ship in orbit around the selected body, with a chemical, ion or fusion engine and an autopilot. The transfer planner shows the two burns needed to reach another orbit.</dd>
+    <dt>Landing</dt>
+    <dd>🛬 Land puts you on the surface of a rocky planet or moon, under its own sky, with the day passing at its real rate. Walk with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>; <kbd>Esc</kbd> takes off.</dd>
+    <dt>Point at the sky (phones and tablets)</dt>
+    <dd>In the Sky view, <strong>📱 Point at the sky</strong> makes the view follow the phone: hold it up and the screen shows that part of the sky, now, from where you are. Put the circle on a bright point and the card names it. If the stars are a little off, drag sideways to line them up.</dd>
+    <dt>Gallery, multiplayer and Create with Claude</dt>
+    <dd>🌐 publishes scenes and browses other people's; 👥 shares a room code so friends can edit the same universe together, with chat. <strong>Create with Claude</strong> builds a scene from a sentence, such as "a red dwarf with three water worlds and a rogue Jupiter passing through". These need a server: the Windows app has one built in; on the website, enter a server address in the 🌐 or 👥 panel.</dd>
+    <dt>VR</dt>
+    <dd>With a VR headset connected, 🥽 enters virtual reality: a tabletop in the Sandbox, free flight on the maps, and the real sky overhead in the Sky view.</dd>
+  </dl>
+</section>
+
+<section id="controls" class="chapter">
+  <p class="num">9</p>
+  <h2>Controls</h2>
+  <table class="keys">
+    <thead><tr><th>Input</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>Drag / right-drag / scroll</td><td>Turn / pan / zoom (on touch screens: drag, two-finger drag, pinch)</td></tr>
+      <tr><td>Click / double-click</td><td>Select / select and follow (Sandbox); select / fly to (maps)</td></tr>
+      <tr><td>Click a name label</td><td>Go there</td></tr>
+      <tr><td>🔍, <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Search</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Pause or resume</td></tr>
+      <tr><td>Hold ⏩ (or <kbd>.</kbd>) / tap ⏩</td><td>Fast-forward 10× while held / double the speed</td></tr>
+      <tr><td>Hold <kbd>R</kbd> (or ⏪)</td><td>Rewind</td></tr>
+      <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Slower / faster</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Undo / redo</td></tr>
+      <tr><td><kbd>V</kbd> / <kbd>B</kbd> / <kbd>N</kbd></td><td>Select / Add / Nudge tool (on the Galaxy Map, <kbd>B</kbd> bookmarks)</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Follow the selected body</td></tr>
+      <tr><td><kbd>Del</kbd></td><td>Delete the selected body</td></tr>
+      <tr><td><kbd>H</kbd> / <kbd>O</kbd> / <kbd>T</kbd></td><td>Habitable zones / orbit path / trails</td></tr>
+      <tr><td><kbd>G</kbd> / <kbd>L</kbd> / <kbd>P</kbd></td><td>Live graph / Places / Photo mode</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Switch between the Galaxy Map and the Sandbox</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Visit the selected star or object</td></tr>
+      <tr><td><kbd>`</kbd></td><td>Scripting console</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Tutorial</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Cancel, stop following, deselect</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Adding and nudging bodies.</strong> With <strong>Add</strong> (<kbd>B</kbd>), click to place a body and drag to give it a speed; the <em>Real bodies</em> group has the Sun, the planets, the Moon and Pluto at their real masses. With <strong>Nudge</strong> (<kbd>N</kbd>), press on a body and drag; a dashed line previews the new path.</p>
+  <p><strong>Address options.</strong> Add these after <code>#</code> in the address, joined with <code>&amp;</code>: <code>preset=solar</code> (or <code>inspiral</code>, <code>rings</code>, <code>impact</code>, <code>supernova</code>, <code>galaxies</code>…) starts with a scenario; <code>embed=1</code> shows a minimal interface; <code>tour=0</code> skips the first-run tutorial; <code>room=CODE</code> joins a multiplayer room.</p>
+</section>
+
+<section id="settings" class="chapter">
+  <p class="num">10</p>
+  <h2>Settings and performance</h2>
+  <ul>
+    <li><strong>Quality:</strong> Low, Medium and High (and Ultra in the Windows app). Lower quality means smaller textures and fewer bodies in full detail.</li>
+    <li><strong>Keep it smooth</strong> (on by default) lowers the picture's resolution when the frame rate drops, and raises it again when there is room.</li>
+    <li><strong>Bloom and lensing</strong> can be turned off for speed.</li>
+    <li><strong>Many bodies:</strong> scenes with thousands of bodies, such as galaxy collisions and star clusters, are the heaviest. The Windows app spreads them over your processor cores.</li>
+    <li><strong>GPU mega-sim:</strong> in a recent Chrome or Edge, the Create pane offers 8,000–32,000 bodies computed on the graphics card.</li>
+    <li><strong>Laptops with two graphics chips:</strong> Settings shows which chip is drawing; the Windows app asks for the fast one.</li>
+    <li><strong>Phones and small devices</strong> start at low quality with bloom and lensing off, unless you have chosen your own settings.</li>
+  </ul>
+</section>
+
+<section id="accuracy" class="chapter">
+  <p class="num">11</p>
+  <h2>How accurate it is</h2>
+  <p class="intro">Astrarium separates three kinds of thing, and tells you which is which.</p>
+  <div class="grid3 kinds">
+    <div class="kind"><h3>Measured</h3><p>Positions, distances, masses, orbits, spin periods and the like, from catalogues and space missions.</p></div>
+    <div class="kind"><h3>Calculated</h3><p>Physics worked out from the measurements: orbits, tides, collisions, Roche lobes, disc temperatures, light curves, gravitational waves.</p></div>
+    <div class="kind"><h3>Illustrative</h3><p>Things nobody has measured, shown so a scene makes sense: imagined star systems, the arms inside other galaxies, most nebulae's depth. Panels say so.</p></div>
+  </div>
+  <h3>Compared with the real thing</h3>
+  <table class="data">
+    <thead><tr><th>What</th><th>Compared with</th><th>Agreement</th></tr></thead>
+    <tbody>
+      <tr><td>Planet positions</td><td>JPL Horizons</td><td>within 0.01 AU</td></tr>
+      <tr><td>The Moon and planets in the sky</td><td>JPL Horizons, several places and dates</td><td>the Moon within half an arcminute; most planets within one</td></tr>
+      <tr><td>Moons of the giant planets</td><td>JPL Horizons</td><td>within 5% of their positions</td></tr>
+      <tr><td>Apophis's 2029 flyby</td><td>JPL close-approach data</td><td>distance within 2%, time within an hour</td></tr>
+      <tr><td>Voyager's encounters</td><td>JPL Horizons</td><td>closest approach within 0.1% and a minute</td></tr>
+      <tr><td>Solar eclipses</td><td>NASA's eclipse catalogue</td><td>times and durations within a second</td></tr>
+      <tr><td>Lunar eclipses</td><td>NASA's eclipse catalogue</td><td>greatest eclipse within 95 seconds</td></tr>
+      <tr><td>Halley's 2061 return</td><td>JPL Horizons</td><td>within half a day and 0.5%</td></tr>
+      <tr><td>The Milky Way–Andromeda collision</td><td>published simulations</td><td>cores meet after about 3.9 billion years</td></tr>
+    </tbody>
+  </table>
+  <h3>Simplifications worth knowing</h3>
+  <ul>
+    <li>Bodies are drawn larger than life unless <strong>Real sizes</strong> is on.</li>
+    <li>Relativity is approximate: right in kind and size for precession and inspirals, not to the precision of real observations.</li>
+    <li>Stars evolve by simple rules rather than full stellar models.</li>
+    <li>Other galaxies you "visit" are imagined stand-ins shaped like the real one; the galaxies on the Universe map are real.</li>
+    <li>Close-binary light curves treat each part as a simple glowing body, so eclipses come out a little deep.</li>
+  </ul>
+</section>
+
+<section id="help" class="chapter">
+  <p class="num">12</p>
+  <h2>Troubleshooting and questions</h2>
+  <dl class="faq">
+    <dt>It's slow.</dt>
+    <dd>Lower the quality in Settings, turn off bloom and lensing, or close other tabs. On a laptop, plug it in.</dd>
+    <dt>The screen is black, or the 3D view doesn't appear.</dt>
+    <dd>The browser may have WebGL turned off or blocked for your graphics chip. Update the browser and your graphics drivers, or try another browser.</dd>
+    <dt>The gallery, multiplayer or Create with Claude say there's no server.</dt>
+    <dd>On the website these need a server; enter one in the 🌐 or 👥 panel. The Windows app has one built in.</dd>
+    <dt>Windows says "Windows protected your PC".</dt>
+    <dd>Windows shows this for new apps it doesn't know yet. Choose <strong>More info → Run anyway</strong>.</dd>
+    <dt>Point at the sky: the stars don't match the real ones.</dt>
+    <dd>Drag sideways until a star you know lines up; phone compasses are often a few degrees off, more near metal or with a magnetic case. On an iPhone, allow motion access when asked (or in Settings → Safari → Motion &amp; Orientation Access).</dd>
+    <dt>My scene went wrong.</dt>
+    <dd>Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo, or hold <kbd>R</kbd> to rewind.</dd>
+    <dt>Why do the planets look so big?</dt>
+    <dd>So you can see them. Tick <strong>Real sizes</strong> to see true radii.</dd>
+    <dt>Is the galaxy I visited real?</dt>
+    <dd>The Milky Way's structure is modelled on the real one, with real stars, clusters and nebulae around the Sun. Other galaxies you visit are stand-ins shaped like the real galaxy; the galaxies on the Universe map are real.</dd>
+    <dt>Can I use it in class or on my website?</dt>
+    <dd>Yes, for teaching and non-commercial use: share links open the same scene on students' devices, and <strong>Embed</strong> puts a scene in a web page. For anything else, please ask first.</dd>
+  </dl>
+</section>
+
+<section id="glossary" class="chapter">
+  <p class="num">13</p>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>AU (astronomical unit)</dt><dd>The Earth–Sun distance, 150 million km.</dd>
+    <dt>Accretion disc</dt><dd>Gas spiralling onto a star or black hole, heated until it glows.</dd>
+    <dt>Cataclysmic variable</dt><dd>A white dwarf pulling gas from a close companion star.</dd>
+    <dt>Dwarf nova</dt><dd>A cataclysmic variable whose disc flares every few weeks.</dd>
+    <dt>Eclipsing binary</dt><dd>A pair whose orbit we see edge-on, so one star passes in front of the other.</dd>
+    <dt>Exoplanet</dt><dd>A planet around another star.</dd>
+    <dt>Gravitational waves</dt><dd>Ripples in spacetime from accelerating masses, such as merging black holes.</dd>
+    <dt>Habitable zone</dt><dd>The distances from a star where water could be liquid on a planet's surface.</dd>
+    <dt>Lagrange points</dt><dd>Five places where a small body can keep station with two large ones.</dd>
+    <dt>Lensing</dt><dd>Gravity bending light, so what lies behind a black hole appears distorted.</dd>
+    <dt>Light-year, parsec</dt><dd>The distance light travels in a year; a parsec is 3.26 light-years.</dd>
+    <dt>Metallicity</dt><dd>How much of a star is made of elements heavier than helium.</dd>
+    <dt>Nova</dt><dd>A thermonuclear flash on a white dwarf's surface; the star survives.</dd>
+    <dt>Pulsar</dt><dd>A spinning neutron star whose beams sweep past us like a lighthouse.</dd>
+    <dt>Redshift</dt><dd>Light stretched by the universe's expansion; it gives distant galaxies' distances.</dd>
+    <dt>Roche lobe, Roche limit</dt><dd>The region a star's gravity controls in a binary; the distance inside which tides tear a body apart.</dd>
+    <dt>Supernova</dt><dd>The explosion of a massive star, or of a white dwarf pushed past 1.4 solar masses.</dd>
+    <dt>Supernova remnant</dt><dd>The expanding cloud of debris a supernova leaves behind.</dd>
+  </dl>
+</section>
+
+<section id="credits" class="chapter">
+  <p class="num">14</p>
+  <h2>Credits</h2>
+  <p class="intro">Astrarium stands on the work of many observatories, space missions and astronomers.</p>
+  <table class="data">
+    <tbody>
+      <tr><th>Solar System and spacecraft</th><td>NASA/JPL Horizons, the JPL Small-Body Database and close-approach data, NASA fact sheets; the Minor Planet Center</td></tr>
+      <tr><th>Surfaces</th><td>NASA Blue Marble and Black Marble, LRO, Cassini, MESSENGER, Viking, Galileo, Voyager, Dawn, New Horizons; USGS global mosaics</td></tr>
+      <tr><th>Stars</th><td>ESA Gaia (DR3 and DR4); the HYG database</td></tr>
+      <tr><th>Exoplanets</th><td>NASA Exoplanet Archive</td></tr>
+      <tr><th>Clusters and nebulae</th><td>Hunt &amp; Reffert 2023; Harris; nebula catalogues through VizieR and SIMBAD (CDS); the Digitized Sky Survey through NASA SkyView; Zucker et al. 2020; Reid et al. 2019</td></tr>
+      <tr><th>Photographs</th><td>ESO, ESA/Hubble, ESA/Webb, ESA/Euclid, NASA, NSF NOIRLab (CC BY 4.0 where marked). Each photographer's credit shows on screen while the picture fills the view.</td></tr>
+      <tr><th>Cassiopeia A's 3D shape</th><td>NASA/CXC/SAO; T. DeLaney et al. (2010), from Chandra, Spitzer and ground-based measurements</td></tr>
+      <tr><th>Compact objects</th><td>ATNF Pulsar Catalogue; Gaia DR4 black holes; Fermi; NICER; X-ray binary, Wolf–Rayet, nova, cataclysmic-variable and Cepheid catalogues; discovery papers</td></tr>
+      <tr><th>Gravitational waves</th><td>LIGO, Virgo and KAGRA (GWTC catalogues)</td></tr>
+      <tr><th>Galaxies and the universe</th><td>Karachentsev, Makarov &amp; Kaisina 2013; the 2MASS Redshift Survey; DESI; the DAWN JWST Archive; Planck; eROSITA; LOFAR; CosmicFlows-4; WMAP; radio surveys (NVSS, SUMSS, GLEAM, WENSS); the Event Horizon Telescope</td></tr>
+      <tr><th>Live sky</th><td>Vera C. Rubin Observatory alerts through the Fink broker</td></tr>
+    </tbody>
+  </table>
+  <p>The complete list of sources, software and licences is in the <a href="../app/THIRD-PARTY-NOTICES.txt">third-party notices</a>. Astrarium is not affiliated with or endorsed by any of these organisations.</p>
+</section>
+
+<section id="legal" class="chapter">
+  <p class="num">15</p>
+  <h2>Copyright and privacy</h2>
+  <p>© 2026 Bhanu Prakash. All rights reserved. Astrarium, its name, logo, code and artwork belong to Bhanu Prakash. You may use Astrarium free of charge for personal, educational and non-commercial purposes, including teaching in schools and at public outreach events. Copying, modifying, redistributing or reusing its code, artwork or name needs written permission. The <a href="../app/LICENSE.txt">licence</a> sets out the terms.</p>
+  <p><strong>Privacy.</strong> Astrarium has no accounts, no ads, no analytics and no cookies. Your settings, places and progress are saved in your own browser, on your device. Publishing to the gallery, joining a multiplayer room or using Create with Claude sends your scene to the server you choose; What's new fetches public alerts from the Fink broker.</p>
+  <p>Astrarium is an educational simulation, provided as it is. Don't rely on it for navigation, safety, or professional or scientific work, and never look at the Sun without a proper solar filter. The full <a href="../../legal/">copyright, terms and privacy</a> page has the details.</p>
+  <p><strong>Questions, school programs and events:</strong> <a href="../../#contact">get in touch</a>.</p>
+</section>
+
+</main>
+</div>
+
+<footer class="foot"><a href="../">← Astrarium</a> · © 2026 Bhanu Prakash · <a href="../../legal/">Legal &amp; privacy</a></footer>
+</body>
+</html>
