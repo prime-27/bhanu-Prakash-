@@ -1,5 +1,5 @@
-/* Asterism.jsx: names the stars in a night-sky photo, entirely in the browser.
-   Use: import Asterism from './Asterism.jsx'  then  <Asterism />
+/* NameMySky.jsx: names the stars in a night-sky photo, entirely in the browser.
+   Use: import NameMySky from './NameMySky.jsx'  then  <NameMySky />
    Star data: d3-celestial (c) 2015 Olaf Frohn, BSD 3-Clause licence. */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -3468,7 +3468,7 @@ const CSS = `
 @media(prefers-reduced-motion:reduce){.sn *{transition:none!important}}`;
 
 // marks: watermark choices as [button label, text]; the first is the default
-export default function Asterism({ marks = [['My name', MARKS[0]], ['The club', MARKS[1]]] } = {}) {
+export default function NameMySky({ marks = [['My name', MARKS[0]], ['The club', MARKS[1]]] } = {}) {
   const [scene, setScene] = useState(null), [o, setO] = useState(() => { try { return { ...DEFAULTS, mark: marks[0][1], ...JSON.parse(localStorage.getItem('star-namer') || '{}') }; } catch { return { ...DEFAULTS, mark: marks[0][1] }; } });
   const [edits, setEdits] = useState({}), [extra, setExtra] = useState([]), [sel, setSel] = useState(null), [busy, setBusy] = useState(null), [msg, setMsg] = useState('');
   const [pinning, setPinning] = useState(false), [pins, setPins] = useState([]), [pinName, setPinName] = useState(''), [saved, setSaved] = useState(null), [fonts, setFonts] = useState(0), [shared, setShared] = useState(null);
@@ -3562,7 +3562,7 @@ export default function Asterism({ marks = [['My name', MARKS[0]], ['The club', 
     const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.94)), filename = `${(scene.name || 'sample-sky').replace(/[^\w-]+/g, '-')}-named.jpg`;
     if (phone) {
       const data = await new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1]); f.readAsDataURL(blob); }), uri = phone.save(data, filename);
-      setShared(uri || null); setMsg(uri ? 'Saved to your gallery, in Pictures / Asterism.' : 'The image could not be saved. Check that your phone has free space.'); return;
+      setShared(uri || null); setMsg(uri ? 'Saved to your gallery, in Pictures / NameMySky.' : 'The image could not be saved. Check that your phone has free space.'); return;
     }
     const hosted = window.claude?.use; let tool = null; if (hosted) tool = await Promise.race([hosted('downloads').catch(() => null), new Promise((r) => setTimeout(r, 6000, null))]);
     if (tool) { try { await tool.save({ filename, data: blob }); setMsg(''); return; } catch { /* fall through to press-and-hold */ } }
@@ -3575,7 +3575,7 @@ export default function Asterism({ marks = [['My name', MARKS[0]], ['The club', 
   const choose = (k, label, list) => <label className="f" key={k}>{label}<select id={'o-' + k} value={o[k]} onChange={(e) => set(k, e.target.value)}>{list.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>;
   return (
     <main className="sn"><style>{CSS}</style><div className="wrap">
-      <header><h1>Asterism</h1>{phone ? <button className="main" id="pick" onClick={() => phone.pick()}>Choose photo</button> : <label className="pick main">Choose photo<input id="photo" type="file" accept="image/*,video/*" onChange={(e) => { open(e.target.files[0]); e.target.value = ''; }} /></label>}</header>
+      <header><h1>NameMySky</h1>{phone ? <button className="main" id="pick" onClick={() => phone.pick()}>Choose photo</button> : <label className="pick main">Choose photo<input id="photo" type="file" accept="image/*,video/*" onChange={(e) => { open(e.target.files[0]); e.target.value = ''; }} /></label>}</header>
       <div className="stage" ref={stage} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); open(e.dataTransfer.files[0]); }}>
         <canvas ref={canvas} role="img" aria-label="Sky photo with star names" style={show ? { width: show.w, height: show.h } : {}} onPointerDown={down} onPointerMove={move} onPointerCancel={() => (drag.current = null)} onClick={click} />
         {busy && <div className="busy" role="status">{busy.t}…<div className="bar"><i style={{ width: busy.p * 100 + '%' }} /></div></div>}

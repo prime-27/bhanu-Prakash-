@@ -1,9 +1,9 @@
-// asterism/react-global.js
+// namemysky/react-global.js
 var React = window.React;
 var react_global_default = React;
 var { useCallback, useEffect, useMemo, useRef, useState } = React;
 
-// asterism/Asterism.jsx
+// namemysky/NameMySky.jsx
 var STAR_ROWS = `101.29,-16.72,-1.4,Sirius,α CMa
 95.99,-52.70,-0.6,Canopus,α Car
 213.92,19.18,-0.1,Arcturus,α Boo
@@ -3812,7 +3812,7 @@ var CSS = `
 .sn .out{width:100%;border-radius:8px}
 @media(min-width:860px){.sn .wrap{grid-template-columns:minmax(0,1fr) 380px;padding:0 24px 32px}.sn header{grid-column:1/-1;padding-inline:0}.sn .stage{align-self:start;position:sticky;top:12px;background:none}.sn .side{padding:0}}
 @media(prefers-reduced-motion:reduce){.sn *{transition:none!important}}`;
-function Asterism({ marks = [["My name", MARKS[0]], ["The club", MARKS[1]]] } = {}) {
+function NameMySky({ marks = [["My name", MARKS[0]], ["The club", MARKS[1]]] } = {}) {
   const [scene, setScene] = useState(null), [o, setO] = useState(() => {
     try {
       return { ...DEFAULTS, mark: marks[0][1], ...JSON.parse(localStorage.getItem("star-namer") || "{}") };
@@ -4083,7 +4083,7 @@ function Asterism({ marks = [["My name", MARKS[0]], ["The club", MARKS[1]]] } = 
         f2.readAsDataURL(blob);
       }), uri = phone.save(data, filename);
       setShared(uri || null);
-      setMsg(uri ? "Saved to your gallery, in Pictures / Asterism." : "The image could not be saved. Check that your phone has free space.");
+      setMsg(uri ? "Saved to your gallery, in Pictures / NameMySky." : "The image could not be saved. Check that your phone has free space.");
       return;
     }
     const hosted = window.claude?.use;
@@ -4111,7 +4111,7 @@ function Asterism({ marks = [["My name", MARKS[0]], ["The club", MARKS[1]]] } = 
     setEdits((q) => ({ ...q, [sel]: { ...q[sel], ...v } }));
   }, tick = (k, t) => /* @__PURE__ */ react_global_default.createElement("label", { className: "tick", key: k }, /* @__PURE__ */ react_global_default.createElement("input", { type: "checkbox", id: "o-" + k, checked: o[k], onChange: (e) => set(k, e.target.checked) }), t);
   const choose = (k, label, list) => /* @__PURE__ */ react_global_default.createElement("label", { className: "f", key: k }, label, /* @__PURE__ */ react_global_default.createElement("select", { id: "o-" + k, value: o[k], onChange: (e) => set(k, e.target.value) }, list.map(([v, t]) => /* @__PURE__ */ react_global_default.createElement("option", { key: v, value: v }, t))));
-  return /* @__PURE__ */ react_global_default.createElement("main", { className: "sn" }, /* @__PURE__ */ react_global_default.createElement("style", null, CSS), /* @__PURE__ */ react_global_default.createElement("div", { className: "wrap" }, /* @__PURE__ */ react_global_default.createElement("header", null, /* @__PURE__ */ react_global_default.createElement("h1", null, "Asterism"), phone ? /* @__PURE__ */ react_global_default.createElement("button", { className: "main", id: "pick", onClick: () => phone.pick() }, "Choose photo") : /* @__PURE__ */ react_global_default.createElement("label", { className: "pick main" }, "Choose photo", /* @__PURE__ */ react_global_default.createElement("input", { id: "photo", type: "file", accept: "image/*,video/*", onChange: (e) => {
+  return /* @__PURE__ */ react_global_default.createElement("main", { className: "sn" }, /* @__PURE__ */ react_global_default.createElement("style", null, CSS), /* @__PURE__ */ react_global_default.createElement("div", { className: "wrap" }, /* @__PURE__ */ react_global_default.createElement("header", null, /* @__PURE__ */ react_global_default.createElement("h1", null, "NameMySky"), phone ? /* @__PURE__ */ react_global_default.createElement("button", { className: "main", id: "pick", onClick: () => phone.pick() }, "Choose photo") : /* @__PURE__ */ react_global_default.createElement("label", { className: "pick main" }, "Choose photo", /* @__PURE__ */ react_global_default.createElement("input", { id: "photo", type: "file", accept: "image/*,video/*", onChange: (e) => {
     open(e.target.files[0]);
     e.target.value = "";
   } }))), /* @__PURE__ */ react_global_default.createElement("div", { className: "stage", ref: stage, onDragOver: (e) => e.preventDefault(), onDrop: (e) => {
@@ -4139,5 +4139,5 @@ function Asterism({ marks = [["My name", MARKS[0]], ["The club", MARKS[1]]] } = 
   } }, scene.gps && /* @__PURE__ */ react_global_default.createElement("option", { value: "gps" }, "From the photo (", scene.gps.map((v) => v.toFixed(2)).join(", "), ")"), Object.keys(PLACES).map((p) => /* @__PURE__ */ react_global_default.createElement("option", { key: p }, p)), /* @__PURE__ */ react_global_default.createElement("option", { value: "other" }, "Somewhere else"))), o.place === "other" && !(scene.gps && !scene.ignoreGps) && /* @__PURE__ */ react_global_default.createElement("label", { className: "f", style: { gridColumn: "1/-1" } }, "Latitude, longitude", /* @__PURE__ */ react_global_default.createElement("input", { id: "o-coords", type: "text", placeholder: "17.39, 78.49", value: o.coords, onChange: (e) => set("coords", e.target.value) }))), /* @__PURE__ */ react_global_default.createElement("p", { className: "small", style: { margin: "10px 0" } }, scene.trimmed ? "This looked like a screenshot, so I kept only the picture inside it. " : "", scene.fromPhoto ? "Time read from the photo. " : scene.date ? "" : "It does not carry the time the sky was photographed, so please add it. ", "The nearest city is close enough. This narrows the search and lets the Moon and planets be named."), /* @__PURE__ */ react_global_default.createElement("div", { className: "row" }, /* @__PURE__ */ react_global_default.createElement("button", { disabled: !!busy || !zen || scene.dets.length < 6, onClick: again }, "Match again"), canLocate && /* @__PURE__ */ react_global_default.createElement("button", { onClick: locate }, "Use my location"))), /* @__PURE__ */ react_global_default.createElement("section", null, /* @__PURE__ */ react_global_default.createElement("h2", null, "Labels"), /* @__PURE__ */ react_global_default.createElement("div", { className: "grid" }, /* @__PURE__ */ react_global_default.createElement("label", { className: "f" }, "Star names: up to ", o.count, /* @__PURE__ */ react_global_default.createElement("input", { id: "o-count", type: "range", min: "0", max: "50", value: o.count, onChange: (e) => set("count", +e.target.value) })), /* @__PURE__ */ react_global_default.createElement("label", { className: "f" }, "Text size", /* @__PURE__ */ react_global_default.createElement("input", { id: "o-size", type: "range", min: "0.6", max: "2", step: "0.05", value: o.size, onChange: (e) => set("size", +e.target.value) })), choose("second", "Second line", SECOND), choose("look", "Colours", Object.entries(LOOKS).map(([k, v]) => [k, v.label])), choose("font", "Lettering", Object.entries(FONTS).map(([k, v]) => [k, v[0]])))), /* @__PURE__ */ react_global_default.createElement("section", null, /* @__PURE__ */ react_global_default.createElement("h2", null, "Also show"), /* @__PURE__ */ react_global_default.createElement("div", { className: "grid", style: { gap: "2px 14px" } }, tick("lines", "Constellation lines"), tick("conNames", "Constellation names"), tick("deep", "Nebulae and clusters"), tick("belt", "Orion’s Belt bracket"), tick("planets", "Moon and planets"), tick("hidden", "Stars behind clouds"))), /* @__PURE__ */ react_global_default.createElement("section", null, /* @__PURE__ */ react_global_default.createElement("h2", null, "Watermark"), /* @__PURE__ */ react_global_default.createElement("label", { className: "f" }, "Text in the corner", /* @__PURE__ */ react_global_default.createElement("input", { id: "o-mark", type: "text", value: o.mark, onChange: (e) => set("mark", e.target.value) })), /* @__PURE__ */ react_global_default.createElement("div", { className: "row", style: { marginTop: 10 } }, marks.map(([t, v]) => /* @__PURE__ */ react_global_default.createElement("button", { key: t, onClick: () => set("mark", v) }, t)), /* @__PURE__ */ react_global_default.createElement("button", { onClick: () => set("mark", "") }, "None"))), /* @__PURE__ */ react_global_default.createElement("p", { className: "small" }, "Indian names follow the nakshatra marker stars and the Saptarishi. A few marker stars differ between traditions, so edit any label to match yours."))));
 }
 export {
-  Asterism as default
+  NameMySky as default
 };
